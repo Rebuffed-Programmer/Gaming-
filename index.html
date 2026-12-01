@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080b0a">
-<title>Game+ — NES, GB, GBC & GBA</title>
+<title>Game+ — GB, GBC, GBA, NES & SNES</title>
 <style>
 :root{--bg:#080b0a;--panel:#111815;--panel2:#18231d;--green:#56e39b;--lime:#b5f36a;--purple:#9b7cff;--muted:#9ba9a1;--line:#26352c}
 *{box-sizing:border-box}
@@ -209,12 +209,12 @@ body.playing .game-stage{
  <section class="hero" id="inicio">
   <div class="hero-main">
    <div class="hero-copy">
-    <div class="eyebrow">NES • GB • GBC • GBA</div>
+    <div class="eyebrow">GB • GBC • GBA • NES • SNES</div>
     <h1>Clicou,<br>jogou na hora.</h1>
-    <p>Escolha um jogo pronto do catálogo ou carregue seu próprio arquivo <strong>.nes</strong>, <strong>.gb</strong>, <strong>.gbc</strong> ou <strong>.gba</strong> em tela limpa.</p>
+    <p>Escolha um título pronto do catálogo ou carregue seu próprio arquivo <strong>.gb</strong>, <strong>.gbc</strong>, <strong>.gba</strong>, <strong>.nes</strong> ou <strong>.smc/.sfc</strong> em tela limpa.</p>
     <div class="hero-actions">
      <button class="pill primary" onclick="document.querySelector('#catalogo').scrollIntoView()">▶ Explorar catálogo</button>
-     <label class="pill" style="cursor:pointer">＋ Carregar ROM (.nes/.gb/.gbc/.gba)<input id="romInput" type="file" accept=".nes,.gb,.gbc,.gba" hidden></label>
+     <label class="pill" style="cursor:pointer">＋ Carregar ROM<input id="romInput" type="file" accept=".gb,.gbc,.gba,.nes,.smc,.sfc" hidden></label>
     </div>
    </div>
    <div class="hero-art"><div class="orbit"><div class="pixel">🕹️</div></div></div>
@@ -224,7 +224,7 @@ body.playing .game-stage{
  <div class="ad-grid" aria-label="Destaques e ações rápidas">
   <div class="banner"><small>Escolha aleatória #1</small><strong id="randomOne">Carregando...</strong><em>▶ Jogar agora</em></div>
   <div class="banner"><small>Escolha aleatória #2</small><strong id="randomTwo">Carregando...</strong><em>▶ Outra aventura</em></div>
-  <div class="banner" onclick="document.getElementById('romInput').click()"><small>Arquivo próprio</small><strong>Abrir .nes / .gb / .gbc / .gba</strong><em>▶ Selecionar do aparelho</em></div>
+  <div class="banner" onclick="document.getElementById('romInput').click()"><small>Arquivo próprio</small><strong>Abrir GB / GBC / GBA / NES / SNES</strong><em>▶ Selecionar do aparelho</em></div>
   <div class="banner"><small>Espaço publicitário</small><strong>Anuncie na Plus+</strong><em>Campanhas Game+ / Plus+</em></div>
  </div>
 
@@ -232,7 +232,7 @@ body.playing .game-stage{
   <div class="section-head">
    <div>
     <h2>Catálogo pronto para jogar</h2>
-    <p>Ao iniciar qualquer jogo, a interface some e fica apenas o game e os controles na tela.</p>
+    <p>Clique em qualquer card para iniciar direto no emulador; ao voltar, o jogo e o som encerram completamente.</p>
    </div>
    <div class="filters" id="filterBar"></div>
   </div>
@@ -240,7 +240,7 @@ body.playing .game-stage{
  </section>
 </main>
 
-<footer><div class="wrap footer-in"><span>GAME+ · NES, GB, GBC & GBA</span><span>Uma plataforma independente · © Game+</span></div></footer>
+<footer><div class="wrap footer-in"><span>GAME+ · GB, GBC, GBA, NES & SNES</span><span>Uma plataforma independente · © Game+</span></div></footer>
 
 <!-- TELA DEDICADA DO JOGO (FICA VISÍVEL APENAS QUANDO UM JOGO É INICIADO) -->
 <div class="game-stage" id="gameStage" aria-label="Tela do jogo">
@@ -258,38 +258,70 @@ body.playing .game-stage{
 
 <script>
 // ============================================================================
-// FORMATOS ACEITOS (.nes, .gb, .gbc, .gba)
+// RASTREADOR DE ÁUDIO (GARANTE QUE O SOM PARE 100% AO FECHAR O JOGO)
+// ============================================================================
+const activeAudioContexts = new Set();
+const NativeAudioContext = window.AudioContext || window.webkitAudioContext;
+if (NativeAudioContext) {
+  const WrappedAudioContext = function(...args) {
+    const ctx = new NativeAudioContext(...args);
+    activeAudioContexts.add(ctx);
+    return ctx;
+  };
+  WrappedAudioContext.prototype = NativeAudioContext.prototype;
+  window.AudioContext = WrappedAudioContext;
+  if (window.webkitAudioContext) window.webkitAudioContext = WrappedAudioContext;
+}
+
+// ============================================================================
+// FORMATOS SUPORTADOS: GB, GBC, GBA, NES e SNES (.smc / .sfc)
 // ============================================================================
 const FORMATS = {
-  nes: { system: 'NES', core: 'nestopia' },
-  gb:  { system: 'GB',  core: 'gambatte' },
-  gbc: { system: 'GBC', core: 'gambatte' },
-  gba: { system: 'GBA', core: 'mgba' }
+  gb:  { system: 'GB',   core: 'gambatte' },
+  gbc: { system: 'GBC',  core: 'gambatte' },
+  gba: { system: 'GBA',  core: 'mgba' },
+  nes: { system: 'NES',  core: 'nestopia' },
+  smc: { system: 'SNES', core: 'snes9x' },
+  sfc: { system: 'SNES', core: 'snes9x' }
 };
 
 // ============================================================================
-// CATÁLOGO DE JOGOS PRONTOS
-// Para adicionar um novo jogo, copie um bloco abaixo e altere os dados:
-//   id:     identificador único (sem espaços)
-//   title:  nome exibido no card
-//   genre:  gênero ('Plataforma', 'Puzzle', 'Ação', 'RPG', etc.)
+// CATÁLOGO DE JOGOS PRONTOS (GB, GBC, GBA, NES E SNES)
+// Para adicionar mais jogos, copie um bloco abaixo e altere os 5 campos:
+//   id:     identificador único
+//   title:  nome do jogo
+//   genre:  gênero
 //   emoji:  ícone da capa
-//   romUrl: caminho ou link do arquivo (.nes, .gb, .gbc ou .gba)
+//   romUrl: caminho/link da ROM (.gb, .gbc, .gba, .nes, .smc ou .sfc)
 // ============================================================================
 const games = [
   {
     id: 'celeste-gba',
-    title: 'Celeste Classic GBA',
+    title: 'Celeste Classic',
     genre: 'Plataforma',
     emoji: '🏔️',
     romUrl: 'https://cdn.jsdelivr.net/gh/JeffRuLz/Celeste-Classic-GBA@master/celeste.gba'
   },
   {
     id: 'apotris-gba',
-    title: 'Apotris GBA',
+    title: 'Apotris',
     genre: 'Puzzle',
     emoji: '🧱',
     romUrl: 'https://cdn.jsdelivr.net/gh/akouzoukos/apotris@main/Apotris-v4.0.2GBA.gba'
+  },
+  {
+    id: 'ucity-gbc',
+    title: 'µCity',
+    genre: 'Estratégia',
+    emoji: '🏙️',
+    romUrl: 'https://cdn.jsdelivr.net/gh/AntonioND/ucity@master/ucity.gbc'
+  },
+  {
+    id: 'tobu-gb',
+    title: 'Tobu Tobu Girl',
+    genre: 'Plataforma',
+    emoji: '🐱',
+    romUrl: 'https://cdn.jsdelivr.net/gh/SimonLarsen/tobutobugirl@master/tobutobugirl.gb'
   },
   {
     id: '2048-nes',
@@ -306,18 +338,11 @@ const games = [
     romUrl: 'https://cdn.jsdelivr.net/gh/NiGHTS-1/Flappy-Bird-NES@master/flappy.nes'
   },
   {
-    id: 'ucity-gbc',
-    title: 'µCity GBC',
-    genre: 'Estratégia',
-    emoji: '🏙️',
-    romUrl: 'https://cdn.jsdelivr.net/gh/AntonioND/ucity@master/ucity.gbc'
-  },
-  {
-    id: 'tobu-gb',
-    title: 'Tobu Tobu Girl',
-    genre: 'Plataforma',
-    emoji: '🐱',
-    romUrl: 'https://cdn.jsdelivr.net/gh/SimonLarsen/tobutobugirl@master/tobutobugirl.gb'
+    id: 'super-boss-gaiden-snes',
+    title: 'Super Boss Gaiden',
+    genre: 'Ação',
+    emoji: '👾',
+    romUrl: 'https://cdn.jsdelivr.net/gh/chronosv2/Super-Boss-Gaiden@master/Super%20Boss%20Gaiden.sfc'
   }
 ];
 
@@ -344,7 +369,7 @@ function toast(msg) {
 }
 
 function renderFilters() {
-  const systems = ['Todos', ...new Set(games.map(g => getRomInfo(g.romUrl)?.system).filter(Boolean)), 'Favoritos'];
+  const systems = ['Todos', 'GB', 'GBC', 'GBA', 'NES', 'SNES', 'Favoritos'];
   $('filterBar').innerHTML = systems.map(sys =>
     `<button class="filter ${activeFilter === sys ? 'active' : ''}" data-filter="${sys}">${sys}</button>`
   ).join('');
@@ -421,16 +446,56 @@ function setRandom() {
   document.querySelectorAll('.banner')[1].onclick = () => launch(b.id);
 }
 
-// Encerra o jogo, limpa o emulador e volta para o catálogo
+// ============================================================================
+// ENCERRAMENTO COMPLETO (MATA ÁUDIO, CANVAS, LOOPS E VARIÁVEIS DO EMULADOR)
+// ============================================================================
 function closeGame() {
+  // 1. Encerra qualquer contexto de áudio ativo imediatamente
+  activeAudioContexts.forEach(ctx => {
+    try {
+      if (ctx && ctx.state !== 'closed') ctx.close();
+    } catch (_) {}
+  });
+  activeAudioContexts.clear();
+
+  // 2. Pausa e remove qualquer tag <audio> ou <video> injetada
+  document.querySelectorAll('audio, video').forEach(media => {
+    try { media.pause(); media.src = ''; media.remove(); } catch (_) {}
+  });
+
+  // 3. Tenta chamar métodos internos de saída/pausa do EmulatorJS se existirem
+  try {
+    if (window.EJS_emulator) {
+      if (typeof window.EJS_emulator.pause === 'function') window.EJS_emulator.pause();
+      if (window.EJS_emulator.gameManager && typeof window.EJS_emulator.gameManager.exit === 'function') {
+        window.EJS_emulator.gameManager.exit();
+      }
+    }
+  } catch (_) {}
+
+  // 4. Libera memória da ROM local se houver
   if (activeBlobUrl) {
     URL.revokeObjectURL(activeBlobUrl);
     activeBlobUrl = null;
   }
-  document.querySelectorAll('script[data-ejs]').forEach(s => s.remove());
-  delete window.EJS_emulator;
 
-  $('stageScreen').innerHTML = '';
+  // 5. Remove scripts e globais do EmulatorJS
+  document.querySelectorAll('script[data-ejs]').forEach(s => s.remove());
+  Object.keys(window).forEach(k => {
+    if (k.startsWith('EJS_')) {
+      try { delete window[k]; } catch (_) { window[k] = undefined; }
+    }
+  });
+
+  // 6. Recria o contêiner da tela do zero para destruir canvas e ouvintes internos
+  const oldScreen = $('stageScreen');
+  if (oldScreen) {
+    const freshScreen = document.createElement('div');
+    freshScreen.className = 'stage-screen';
+    freshScreen.id = 'stageScreen';
+    oldScreen.replaceWith(freshScreen);
+  }
+
   document.body.classList.remove('playing');
 }
 
@@ -466,7 +531,7 @@ function launch(id) {
   if (!game) return;
   const info = getRomInfo(game.romUrl);
   if (!info) {
-    toast('Formato inválido. Use apenas .nes, .gb, .gbc ou .gba');
+    toast('Formato inválido. Use .gb, .gbc, .gba, .nes, .smc ou .sfc');
     return;
   }
 
@@ -478,14 +543,14 @@ function launch(id) {
   });
 }
 
-// Inicia um arquivo ROM local (.nes, .gb, .gbc ou .gba)
+// Inicia um arquivo ROM local (.gb, .gbc, .gba, .nes, .smc, .sfc)
 $('romInput').onchange = e => {
   const file = e.target.files[0];
   if (!file) return;
 
   const info = getRomInfo(file.name);
   if (!info) {
-    toast('Formato inválido! Selecione apenas .nes, .gb, .gbc ou .gba');
+    toast('Formato inválido! Selecione .gb, .gbc, .gba, .nes, .smc ou .sfc');
     e.target.value = '';
     return;
   }
@@ -503,7 +568,6 @@ $('romInput').onchange = e => {
 
 $('backToMenu').onclick = closeGame;
 
-// Atalho opcional: tecla ESC também encerra o jogo e volta ao menu
 window.addEventListener('keydown', e => {
   if (e.key === 'Escape' && document.body.classList.contains('playing')) {
     closeGame();
