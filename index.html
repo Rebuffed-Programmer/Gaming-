@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080b0a">
-<title>Game+ — Seu universo de jogos</title>
+<title>Game+ — NES, GB, GBC & GBA</title>
 <style>
 :root{--bg:#080b0a;--panel:#111815;--panel2:#18231d;--green:#56e39b;--lime:#b5f36a;--purple:#9b7cff;--muted:#9ba9a1;--line:#26352c}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#1b3025 0,transparent 38%),var(--bg);color:#f4f8f5;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button,input{font:inherit}button{cursor:pointer;border:0}.wrap{max-width:1400px;margin:auto;padding:0 28px}
@@ -14,7 +14,7 @@ header{height:76px;display:flex;align-items:center;gap:34px;border-bottom:1px so
 .ad-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0 34px}.banner{min-height:104px;border-radius:16px;padding:17px 18px;background:linear-gradient(135deg,#16231b,#1d3427);border:1px solid #ffffff12;position:relative;overflow:hidden;cursor:pointer;transition:.2s}.banner:hover{transform:translateY(-2px);border-color:#56e39b55}.banner:nth-child(2){background:linear-gradient(135deg,#211c35,#30244a)}.banner:nth-child(3){background:linear-gradient(135deg,#17262c,#183c40)}.banner:nth-child(4){background:linear-gradient(135deg,#2a1d2a,#43283c)}.banner small{font-size:10px;letter-spacing:1.5px;color:#b4c5ba;text-transform:uppercase;font-weight:800}.banner strong{display:block;font-size:16px;margin-top:8px}.banner em{font-style:normal;color:var(--green);font-size:11px;display:block;margin-top:5px}
 .section{padding:12px 0 28px}.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:16px;gap:14px}.section h2{font-size:22px;letter-spacing:-.6px;margin:0}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{background:#121a15;border:1px solid var(--line);color:#b8c5bd;border-radius:999px;padding:8px 13px;font-size:12px}.filter.active{background:#1c3a2a;border-color:#3d9866;color:#c7ffdd}
 .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:15px}.game-card{background:#111815;border:1px solid #ffffff0d;border-radius:16px;overflow:hidden;transition:.2s;cursor:pointer}.game-card:hover{transform:translateY(-4px);border-color:#56e39b66}.cover{height:148px;display:grid;place-items:center;position:relative;background:linear-gradient(135deg,#153b2a,#0d1712)}.cover .emoji{font-size:62px;filter:drop-shadow(0 10px 15px #0008)}.cover.g2{background:linear-gradient(135deg,#242047,#4a3674)}.cover.g3{background:linear-gradient(135deg,#3b2a16,#755126)}.cover.g4{background:linear-gradient(135deg,#143442,#236a78)}.cover.g5{background:linear-gradient(135deg,#3b1830,#793e68)}.tag{position:absolute;left:10px;top:10px;background:#07110bd9;border:1px solid #ffffff22;padding:5px 8px;border-radius:99px;font-size:9px;letter-spacing:.7px;color:#d6ffe4;font-weight:800}.fav{position:absolute;right:9px;top:8px;background:#07110bd9;color:white;border:1px solid #ffffff22;border-radius:50%;width:30px;height:30px}.game-info{padding:13px}.game-info strong{display:block;font-size:14px}.game-info small{display:block;color:var(--muted);font-size:11px;margin-top:5px}.play-mini{display:flex;align-items:center;justify-content:space-between;margin-top:12px;color:var(--green);font-size:11px;font-weight:800}
-.player-section{padding:30px 0 70px}.player-box{background:#0e1511;border:1px solid var(--line);border-radius:20px;overflow:hidden}.player-top{display:flex;align-items:center;justify-content:space-between;padding:17px 20px;border-bottom:1px solid var(--line);gap:12px}.player-top h2{margin:0;font-size:18px}.player-top small{color:var(--muted)}.screen-wrap{background:#050806;padding:18px;display:grid;place-items:center;min-height:360px}.screen{width:min(100%,880px);aspect-ratio:16/9;background:#07100b;border:1px solid #273b2e;border-radius:12px;position:relative;overflow:hidden;display:grid;place-items:center}.screen canvas{width:100%;height:100%;display:block;image-rendering:pixelated}.placeholder{text-align:center;padding:30px;color:#b4c4ba}.placeholder .big{font-size:50px}.placeholder h3{margin:8px 0;color:white}.placeholder p{max-width:480px;line-height:1.5;font-size:13px}.player-controls{padding:15px 20px;display:flex;gap:9px;align-items:center;flex-wrap:wrap}.control{background:#1a261e;border:1px solid #314337;color:white;border-radius:10px;padding:10px 14px;font-size:12px}.control.go{background:var(--green);color:#06120b;font-weight:900;border-color:var(--green)}.player-note{padding:0 20px 18px;color:#87978d;font-size:11px;line-height:1.5}
+.player-section{padding:30px 0 70px}.player-box{background:#0e1511;border:1px solid var(--line);border-radius:20px;overflow:hidden}.player-top{display:flex;align-items:center;justify-content:space-between;padding:17px 20px;border-bottom:1px solid var(--line);gap:12px}.player-top h2{margin:0;font-size:18px}.player-top small{color:var(--muted)}.screen-wrap{background:#050806;padding:18px;display:grid;place-items:center;min-height:360px}.screen{width:min(100%,880px);aspect-ratio:16/9;background:#07100b;border:1px solid #273b2e;border-radius:12px;position:relative;overflow:hidden;display:grid;place-items:center}.placeholder{text-align:center;padding:30px;color:#b4c4ba}.placeholder .big{font-size:50px}.placeholder h3{margin:8px 0;color:white}.placeholder p{max-width:480px;line-height:1.5;font-size:13px}.player-controls{padding:15px 20px;display:flex;gap:9px;align-items:center;flex-wrap:wrap}.control{background:#1a261e;border:1px solid #314337;color:white;border-radius:10px;padding:10px 14px;font-size:12px}.control.go{background:var(--green);color:#06120b;font-weight:900;border-color:var(--green)}.player-note{padding:0 20px 18px;color:#87978d;font-size:11px;line-height:1.5}
 #emulator{width:100%;height:100%;min-height:460px;background:#000}.upload-label{display:inline-flex;align-items:center;gap:8px}
 footer{border-top:1px solid #ffffff10;padding:26px 0;color:#7f8d84;font-size:12px}.footer-in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#e9fff1;color:#092013;padding:11px 17px;border-radius:99px;font-size:12px;font-weight:800;z-index:50;box-shadow:0 8px 35px #0008;display:none}
@@ -36,22 +36,22 @@ footer{border-top:1px solid #ffffff10;padding:26px 0;color:#7f8d84;font-size:12p
 <section class="hero" id="inicio">
  <div class="hero-main">
   <div class="hero-copy">
-   <div class="eyebrow">RETRO • CONSOLES • ARCADE</div>
+   <div class="eyebrow">NES • GB • GBC • GBA</div>
    <h1>Clicou,<br>jogou na hora.</h1>
-   <p>Escolha qualquer jogo pronto do catálogo para abrir direto no emulador ou carregue sua própria ROM local quando quiser.</p>
+   <p>Escolha um título pronto do catálogo ou carregue seu próprio arquivo <strong>.nes</strong>, <strong>.gb</strong>, <strong>.gbc</strong> ou <strong>.gba</strong> direto no navegador.</p>
    <div class="hero-actions">
     <button class="pill primary" onclick="document.querySelector('#catalogo').scrollIntoView()">▶ Explorar catálogo</button>
-    <label class="pill" style="cursor:pointer">＋ Abrir minha ROM<input id="heroRomInput" type="file" accept=".gb,.gbc,.gba,.nes,.smc,.sfc,.md,.bin,.gen,.zip" hidden></label>
+    <label class="pill" style="cursor:pointer">＋ Carregar ROM (.nes/.gb/.gbc/.gba)<input id="heroRomInput" type="file" accept=".nes,.gb,.gbc,.gba" hidden></label>
    </div>
   </div>
   <div class="hero-art"><div class="orbit"><div class="pixel">🕹️</div></div></div>
  </div>
 </section>
 
-<div class="ad-grid" aria-label="Destaques e espaços publicitários">
- <div class="banner"><small>Escolha aleatória #1</small><strong id="randomOne">Carregando jogo...</strong><em>▶ Jogar agora</em></div>
- <div class="banner"><small>Escolha aleatória #2</small><strong id="randomTwo">Carregando jogo...</strong><em>▶ Outra aventura</em></div>
- <div class="banner" onclick="document.getElementById('romInput').click()"><small>Sua coleção</small><strong>Carregar ROM própria</strong><em>GB, GBA, NES, SNES, Mega Drive</em></div>
+<div class="ad-grid" aria-label="Destaques e ações rápidas">
+ <div class="banner"><small>Escolha aleatória #1</small><strong id="randomOne">Carregando...</strong><em>▶ Jogar agora</em></div>
+ <div class="banner"><small>Escolha aleatória #2</small><strong id="randomTwo">Carregando...</strong><em>▶ Outra aventura</em></div>
+ <div class="banner" onclick="document.getElementById('romInput').click()"><small>Arquivo próprio</small><strong>Abrir .nes / .gb / .gbc / .gba</strong><em>▶ Selecionar do aparelho</em></div>
  <div class="banner"><small>Espaço publicitário</small><strong>Anuncie na Plus+</strong><em>Campanhas Game+ / Plus+</em></div>
 </div>
 
@@ -59,7 +59,7 @@ footer{border-top:1px solid #ffffff10;padding:26px 0;color:#7f8d84;font-size:12p
  <div class="section-head">
   <div>
    <h2>Catálogo pronto para jogar</h2>
-   <p>Clique em qualquer card para iniciar imediatamente ou use o botão Carregar ROM no player.</p>
+   <p>Todos os jogos abaixo abrem direto no emulador com 1 clique.</p>
   </div>
   <div class="filters" id="filterBar"></div>
  </div>
@@ -69,7 +69,7 @@ footer{border-top:1px solid #ffffff10;padding:26px 0;color:#7f8d84;font-size:12p
 <section class="player-section" id="player">
  <div class="player-box">
   <div class="player-top">
-   <div><h2 id="playerTitle">Player Game+</h2><small id="playerSubtitle">Selecione um jogo do catálogo ou carregue sua ROM</small></div>
+   <div><h2 id="playerTitle">Player Game+</h2><small id="playerSubtitle">Selecione um jogo do catálogo ou carregue um arquivo .nes, .gb, .gbc ou .gba</small></div>
    <button class="control" id="stopGame">✕ Fechar jogo</button>
   </div>
   <div class="screen-wrap">
@@ -77,141 +77,116 @@ footer{border-top:1px solid #ffffff10;padding:26px 0;color:#7f8d84;font-size:12p
     <div class="placeholder">
      <div class="big">🎮</div>
      <h3>Pronto para jogar?</h3>
-     <p>Escolha um título do catálogo acima para abrir automaticamente, ou clique em <strong>＋ Carregar ROM</strong> para rodar um arquivo do seu aparelho.</p>
+     <p>Clique em qualquer jogo do catálogo acima para iniciar na hora, ou use <strong>＋ Carregar ROM</strong> para abrir um arquivo <strong>.nes</strong>, <strong>.gb</strong>, <strong>.gbc</strong> ou <strong>.gba</strong> do seu aparelho.</p>
     </div>
    </div>
   </div>
   <div class="player-controls">
    <button class="control go" id="startDefault">▶ Jogo aleatório</button>
-   <label class="control upload-label">＋ Carregar ROM<input id="romInput" type="file" accept=".gb,.gbc,.gba,.nes,.smc,.sfc,.md,.bin,.gen,.zip" hidden></label>
+   <label class="control upload-label">＋ Carregar ROM<input id="romInput" type="file" accept=".nes,.gb,.gbc,.gba" hidden></label>
    <button class="control" id="fullscreen">⛶ Tela cheia</button>
-   <div class="touch-pad" aria-label="Controles táteis" style="display:flex;gap:5px;margin-left:auto">
-    <button class="control" data-key="arrowleft" aria-label="Esquerda">←</button>
-    <button class="control" data-key="arrowup" aria-label="Cima">↑</button>
-    <button class="control" data-key="arrowdown" aria-label="Baixo">↓</button>
-    <button class="control" data-key="arrowright" aria-label="Direita">→</button>
-   </div>
-   <span style="color:#829187;font-size:11px">Teclado, controle USB/Bluetooth ou toque</span>
+   <span style="color:#829187;font-size:11px;margin-left:auto">Suporte exclusivo: .nes · .gb · .gbc · .gba</span>
   </div>
-  <div class="player-note">Os jogos de console do catálogo e as ROMs locais rodam direto no navegador via EmulatorJS (sem enviar seus arquivos a nenhum servidor). Use sempre ROMs livres/homebrew ou backups que você tenha direito de utilizar.</div>
+  <div class="player-note">Os jogos rodam localmente no seu navegador via EmulatorJS — arquivos carregados do seu aparelho não são enviados para nenhum servidor.</div>
  </div>
 </section>
 </main>
 
-<footer><div class="wrap footer-in"><span>GAME+ · Catálogo & Emulador Web</span><span>Uma plataforma independente · © Game+</span></div></footer>
+<footer><div class="wrap footer-in"><span>GAME+ · NES, GB, GBC & GBA</span><span>Uma plataforma independente · © Game+</span></div></footer>
 <div class="toast" id="toast"></div>
 
 <script>
 // ============================================================================
-// CATÁLOGO DE JOGOS (PARA ADICIONAR NOVOS JOGOS, BASTA COPIAR UM BLOCO ABAIXO)
+// REGRAS DOS FORMATOS SUPORTADOS (.nes, .gb, .gbc, .gba)
+// O sistema identifica o console e o motor (core) sozinho pela extensão!
 // ============================================================================
-// Campos de um jogo de console (EmulatorJS):
-//   id:      identificador único (sem espaços)
-//   title:   nome exibido no card
-//   system:  nome da aba/console ('NES', 'GBA', 'GBC', 'SNES', 'Mega Drive')
-//   genre:   gênero ('Ação', 'Plataforma', 'Corrida', 'Puzzle', etc.)
-//   emoji:   ícone da capa (ou você pode trocar por imagem depois)
-//   type:    'rom' (para abrir no emulador) ou 'arcade' (minijogos embutidos)
-//   core:    motor do emulador -> 'nestopia' (NES), 'mgba' (GBA), 'gambatte' (GB/GBC), 'snes9x' (SNES), 'genesis_plus_gx' (Mega Drive)
-//   romUrl:  caminho do arquivo da ROM (ex: 'roms/meu-jogo.gba' ou link direto https://...)
+const FORMATS = {
+  nes: { system: 'NES', core: 'nestopia' },
+  gb:  { system: 'GB',  core: 'gambatte' },
+  gbc: { system: 'GBC', core: 'gambatte' },
+  gba: { system: 'GBA', core: 'mgba' }
+};
+
+// ============================================================================
+// CATÁLOGO DE JOGOS PRONTOS
+// Para adicionar um jogo novo, copie um bloco abaixo e troque:
+//   id:     identificador único (sem espaços)
+//   title:  nome do jogo
+//   genre:  gênero ('Plataforma', 'Puzzle', 'Ação', 'RPG', etc.)
+//   emoji:  ícone do card
+//   romUrl: caminho da ROM (.nes, .gb, .gbc ou .gba) — ex: 'roms/mario.gba'
 // ============================================================================
 const games = [
-  // --- JOGOS DE CONSOLE PRONTOS (ABREM DIRETO NO EMULATORJS) ---
+  {
+    id: 'celeste-gba',
+    title: 'Celeste Classic GBA',
+    genre: 'Plataforma',
+    emoji: '🏔️',
+    romUrl: 'https://cdn.jsdelivr.net/gh/JeffRuLz/Celeste-Classic-GBA@master/celeste.gba'
+  },
+  {
+    id: 'apotris-gba',
+    title: 'Apotris GBA',
+    genre: 'Puzzle',
+    emoji: '🧱',
+    romUrl: 'https://cdn.jsdelivr.net/gh/akouzoukos/apotris@main/Apotris-v4.0.2GBA.gba'
+  },
   {
     id: '2048-nes',
     title: '2048 NES Edition',
-    system: 'NES',
     genre: 'Puzzle',
     emoji: '🔢',
-    type: 'rom',
-    core: 'nestopia',
     romUrl: 'https://cdn.jsdelivr.net/gh/tsone/2048-nes@master/2048.nes'
   },
   {
     id: 'flappy-nes',
     title: 'Flappy Bird NES',
-    system: 'NES',
     genre: 'Arcade',
     emoji: '🐦',
-    type: 'rom',
-    core: 'nestopia',
     romUrl: 'https://cdn.jsdelivr.net/gh/NiGHTS-1/Flappy-Bird-NES@master/flappy.nes'
   },
   {
-    id: 'celeste-gba',
-    title: 'Celeste Classic GBA',
-    system: 'GBA',
-    genre: 'Plataforma',
-    emoji: '🏔️',
-    type: 'rom',
-    core: 'mgba',
-    romUrl: 'https://cdn.jsdelivr.net/gh/JeffRuLz/Celeste-Classic-GBA@master/celeste.gba'
-  },
-  {
-    id: 'doom-gba-homebrew',
-    title: 'Apotris (Tetris GBA)',
-    system: 'GBA',
-    genre: 'Puzzle',
-    emoji: '🧱',
-    type: 'rom',
-    core: 'mgba',
-    romUrl: 'https://cdn.jsdelivr.net/gh/akouzoukos/apotris@main/Apotris-v4.0.2GBA.gba'
-  },
-  {
-    id: 'uCity-gbc',
-    title: 'µCity (SimCity GBC)',
-    system: 'GBC',
+    id: 'ucity-gbc',
+    title: 'µCity GBC',
     genre: 'Estratégia',
     emoji: '🏙️',
-    type: 'rom',
-    core: 'gambatte',
     romUrl: 'https://cdn.jsdelivr.net/gh/AntonioND/ucity@master/ucity.gbc'
   },
-
-  // --- MINIJOGOS ARCADE EMBUTIDOS (FUNCIONAM ATÉ SEM INTERNET) ---
-  { id: 'snake', title: 'Snake Classic', system: 'Arcade', genre: 'Ação', emoji: '🐍', type: 'arcade' },
-  { id: 'pong', title: 'Neon Pong', system: 'Arcade', genre: 'Esporte', emoji: '🏓', type: 'arcade' },
-  { id: 'breakout', title: 'Brick Breaker', system: 'Arcade', genre: 'Ação', emoji: '💥', type: 'arcade' },
-  { id: 'space', title: 'Space Defender', system: 'Arcade', genre: 'Nave', emoji: '🚀', type: 'arcade' },
-  { id: 'memory', title: 'Pixel Memory', system: 'Arcade', genre: 'Puzzle', emoji: '🧠', type: 'arcade' }
+  {
+    id: 'tobu-gb',
+    title: 'Tobu Tobu Girl',
+    genre: 'Plataforma',
+    emoji: '🐱',
+    romUrl: 'https://cdn.jsdelivr.net/gh/SimonLarsen/tobutobugirl@master/tobutobugirl.gb'
+  }
 ];
-
-// Mapeamento de extensão de arquivo -> core do EmulatorJS (para o botão Carregar ROM)
-const EXT_TO_CORE = {
-  nes: 'nestopia',
-  gb: 'gambatte',
-  gbc: 'gambatte',
-  gba: 'mgba',
-  smc: 'snes9x',
-  sfc: 'snes9x',
-  md: 'genesis_plus_gx',
-  gen: 'genesis_plus_gx',
-  bin: 'genesis_plus_gx',
-  zip: 'mgba'
-};
 
 let activeFilter = 'Todos';
 let favorites = JSON.parse(localStorage.getItem('gameplus_favs') || '[]');
 let favoritesOnly = false;
-let currentGame = null;
-let gameLoop = null;
-let keys = {};
-let cleanup = null;
 let activeBlobUrl = null;
 
 const $ = id => document.getElementById(id);
+
+// Descobre extensão, console e core automaticamente a partir do caminho/nome do arquivo
+function getRomInfo(fileOrUrl) {
+  const clean = fileOrUrl.split('?')[0].split('#')[0];
+  const ext = clean.split('.').pop().toLowerCase();
+  const info = FORMATS[ext];
+  return info ? { ext, ...info } : null;
+}
 
 function toast(msg) {
   const t = $('toast');
   t.textContent = msg;
   t.style.display = 'block';
   clearTimeout(toast.timer);
-  toast.timer = setTimeout(() => t.style.display = 'none', 2400);
+  toast.timer = setTimeout(() => t.style.display = 'none', 2600);
 }
 
-// Gera os botões de filtro automaticamente pelos sistemas cadastrados
+// Gera as abas automaticamente: Todos | NES | GB | GBC | GBA | Favoritos
 function renderFilters() {
-  const systems = ['Todos', ...new Set(games.map(g => g.system)), 'Favoritos'];
+  const systems = ['Todos', ...new Set(games.map(g => getRomInfo(g.romUrl)?.system).filter(Boolean)), 'Favoritos'];
   $('filterBar').innerHTML = systems.map(sys =>
     `<button class="filter ${activeFilter === sys ? 'active' : ''}" data-filter="${sys}">${sys}</button>`
   ).join('');
@@ -230,32 +205,35 @@ function renderFilters() {
 function render() {
   const q = $('search').value.toLowerCase().trim();
   const list = games.filter(g => {
+    const info = getRomInfo(g.romUrl);
+    if (!info) return false;
     const matchTab =
       activeFilter === 'Todos' ||
-      (activeFilter === 'Favoritos' ? favorites.includes(g.id) : g.system === activeFilter);
+      (activeFilter === 'Favoritos' ? favorites.includes(g.id) : info.system === activeFilter);
     const matchFavBtn = !favoritesOnly || favorites.includes(g.id);
-    const matchSearch = (g.title + ' ' + g.genre + ' ' + g.system).toLowerCase().includes(q);
+    const matchSearch = (g.title + ' ' + g.genre + ' ' + info.system + ' .' + info.ext).toLowerCase().includes(q);
     return matchTab && matchFavBtn && matchSearch;
   });
 
   $('gameGrid').innerHTML = list.map(g => {
+    const info = getRomInfo(g.romUrl);
     const coverClass = ['', 'g2', 'g3', 'g4', 'g5'][games.indexOf(g) % 5];
     const isFav = favorites.includes(g.id);
     return `
       <article class="game-card" data-id="${g.id}" onclick="launch('${g.id}')">
         <div class="cover ${coverClass}">
-          <span class="tag">${g.system}</span>
+          <span class="tag">${info.system} (.${info.ext})</span>
           <button class="fav" onclick="event.stopPropagation();toggleFav('${g.id}')" title="Favoritar">${isFav ? '♥' : '♡'}</button>
           <span class="emoji">${g.emoji}</span>
         </div>
         <div class="game-info">
           <strong>${g.title}</strong>
-          <small>${g.genre} · ${g.type === 'rom' ? 'Console (' + g.system + ')' : 'Navegador'}</small>
+          <small>${g.genre} · ${info.system}</small>
           <div class="play-mini"><span>JOGAR AGORA</span><span>▶</span></div>
         </div>
       </article>
     `;
-  }).join('') || '<p style="color:#9ba9a1">Nenhum jogo encontrado com esse filtro.</p>';
+  }).join('') || '<p style="color:#9ba9a1">Nenhum jogo encontrado.</p>';
 }
 
 function toggleFav(id) {
@@ -279,35 +257,29 @@ const pick = (arr, exclude) => {
 function setRandom() {
   const a = pick(games);
   const b = pick(games, a.id);
-  $('randomOne').textContent = `${a.title} (${a.system})`;
-  $('randomTwo').textContent = `${b.title} (${b.system})`;
+  $('randomOne').textContent = `${a.title} (${getRomInfo(a.romUrl).system})`;
+  $('randomTwo').textContent = `${b.title} (${getRomInfo(b.romUrl).system})`;
   document.querySelectorAll('.banner')[0].onclick = () => launch(a.id);
   document.querySelectorAll('.banner')[1].onclick = () => launch(b.id);
 }
 
-// Limpa completamente qualquer jogo ou instância anterior do EmulatorJS
+// Encerra a sessão atual do emulador com limpeza completa
 function stop() {
-  if (gameLoop) cancelAnimationFrame(gameLoop);
-  gameLoop = null;
-  if (cleanup) { cleanup(); cleanup = null; }
-  if (activeBlobUrl) { URL.revokeObjectURL(activeBlobUrl); activeBlobUrl = null; }
-
-  // Remove scripts antigos do EmulatorJS para permitir trocar de jogo sem bug
+  if (activeBlobUrl) {
+    URL.revokeObjectURL(activeBlobUrl);
+    activeBlobUrl = null;
+  }
   document.querySelectorAll('script[data-ejs]').forEach(s => s.remove());
   delete window.EJS_emulator;
 
-  currentGame = null;
-  $('screen').innerHTML = '<div class="placeholder"><div class="big">🎮</div><h3>Player Game+</h3><p>Selecione um jogo do catálogo ou carregue sua ROM para começar.</p></div>';
+  $('screen').innerHTML = '<div class="placeholder"><div class="big">🎮</div><h3>Player Game+</h3><p>Selecione um jogo do catálogo ou carregue um arquivo <strong>.nes</strong>, <strong>.gb</strong>, <strong>.gbc</strong> ou <strong>.gba</strong>.</p></div>';
   $('playerTitle').textContent = 'Player Game+';
   $('playerSubtitle').textContent = 'Selecione um jogo do catálogo ou carregue sua ROM';
 }
 
-// ============================================================================
-// MOTOR UNIFICADO PARA ABRIR QUALQUER ROM (DO CATÁLOGO OU DO ARQUIVO LOCAL)
-// ============================================================================
+// Abre qualquer jogo (.nes, .gb, .gbc, .gba) no EmulatorJS
 function startEmulator({ title, subtitle, core, url }) {
   stop();
-  currentGame = title;
   $('playerTitle').textContent = title;
   $('playerSubtitle').textContent = subtitle;
   $('screen').innerHTML = '<div id="emulator"></div>';
@@ -322,43 +294,39 @@ function startEmulator({ title, subtitle, core, url }) {
   const s = document.createElement('script');
   s.dataset.ejs = 'true';
   s.src = 'https://cdn.emulatorjs.org/stable/data/loader.js?v=' + Date.now();
-  s.onerror = () => toast('Erro ao carregar o emulador. Verifique sua conexão ou link da ROM.');
+  s.onerror = () => toast('Erro ao carregar o emulador. Verifique sua conexão.');
   document.body.appendChild(s);
 
   $('player').scrollIntoView({ behavior: 'smooth' });
-  toast('Iniciando ' + title + '...');
+  toast('Abrindo ' + title + '...');
 }
 
-// Inicia qualquer jogo do catálogo pelo ID
+// Clique em um jogo do catálogo
 function launch(id) {
   const game = games.find(g => g.id === id);
   if (!game) return;
-
-  if (game.type === 'rom') {
-    startEmulator({
-      title: game.title,
-      subtitle: `${game.system} · ${game.genre}`,
-      core: game.core,
-      url: game.romUrl
-    });
+  const info = getRomInfo(game.romUrl);
+  if (!info) {
+    toast('Formato inválido no catálogo. Use apenas .nes, .gb, .gbc ou .gba');
     return;
   }
 
-  if (game.id === 'memory') { memoryGame(); $('player').scrollIntoView({ behavior: 'smooth' }); return; }
-  if (['snake', 'pong', 'breakout', 'space'].includes(game.id)) {
-    ({ snake: snakeGame, pong: pongGame, breakout: breakoutGame, space: spaceGame })[game.id]();
-    $('player').scrollIntoView({ behavior: 'smooth' });
-  }
+  startEmulator({
+    title: game.title,
+    subtitle: `${info.system} (.${info.ext}) · ${game.genre}`,
+    core: info.core,
+    url: game.romUrl
+  });
 }
 
-// Upload manual de ROM local (funciona tanto pelo botão do topo quanto pelo do player)
+// Seleção manual de arquivo (.nes, .gb, .gbc, .gba)
 function handleRomUpload(e) {
   const file = e.target.files[0];
   if (!file) return;
-  const ext = file.name.split('.').pop().toLowerCase();
-  const core = EXT_TO_CORE[ext];
-  if (!core) {
-    toast('Formato não suportado (' + ext + ')');
+
+  const info = getRomInfo(file.name);
+  if (!info) {
+    toast('Formato inválido! Selecione apenas .nes, .gb, .gbc ou .gba');
     e.target.value = '';
     return;
   }
@@ -366,8 +334,8 @@ function handleRomUpload(e) {
   const blobUrl = URL.createObjectURL(file);
   startEmulator({
     title: file.name.replace(/\.[^/.]+$/, ''),
-    subtitle: 'ROM local · ' + ext.toUpperCase(),
-    core,
+    subtitle: `Arquivo local · ${info.system} (.${info.ext})`,
+    core: info.core,
     url: blobUrl
   });
   activeBlobUrl = blobUrl;
@@ -376,175 +344,12 @@ function handleRomUpload(e) {
 
 $('romInput').onchange = handleRomUpload;
 $('heroRomInput').onchange = handleRomUpload;
-
-// --- MINIJOGOS ARCADE EM CANVAS ---
-function setupCanvas(title) {
-  stop();
-  currentGame = title;
-  $('playerTitle').textContent = games.find(g => g.id === title)?.title || title;
-  $('playerSubtitle').textContent = 'Arcade Browser · WASD / Setas / Toque';
-  $('screen').innerHTML = '<canvas id="gameCanvas" width="800" height="450" aria-label="Tela do jogo"></canvas>';
-  const c = $('gameCanvas'), ctx = c.getContext('2d');
-  ctx.imageSmoothingEnabled = false;
-  return { c, ctx };
-}
-
-function inputSetup() {
-  keys = {};
-  const down = e => {
-    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault();
-    keys[e.key.toLowerCase()] = true;
-  };
-  const up = e => keys[e.key.toLowerCase()] = false;
-  window.addEventListener('keydown', down);
-  window.addEventListener('keyup', up);
-  cleanup = () => { window.removeEventListener('keydown', down); window.removeEventListener('keyup', up); };
-}
-
-function snakeGame() {
-  const { ctx } = setupCanvas('snake'); inputSetup();
-  let snake = [{ x: 10, y: 10 }], dir = { x: 1, y: 0 }, next = { x: 1, y: 0 }, food = { x: 18, y: 10 }, score = 0, last = 0, over = false;
-  const W = 40, H = 22;
-  function frame(t) {
-    if (t - last > 115 && !over) {
-      last = t;
-      if (keys.arrowup || keys.w) next = { x: 0, y: -1 };
-      if (keys.arrowdown || keys.s) next = { x: 0, y: 1 };
-      if (keys.arrowleft || keys.a) next = { x: -1, y: 0 };
-      if (keys.arrowright || keys.d) next = { x: 1, y: 0 };
-      if (next.x !== -dir.x || next.y !== -dir.y) dir = next;
-      let head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
-      if (head.x < 0 || head.y < 0 || head.x >= W || head.y >= H || snake.some(p => p.x === head.x && p.y === head.y)) { over = true; }
-      else {
-        snake.unshift(head);
-        if (head.x === food.x && head.y === food.y) { score++; food = { x: Math.floor(Math.random() * W), y: Math.floor(Math.random() * H) }; }
-        else snake.pop();
-      }
-    }
-    ctx.fillStyle = '#07100b'; ctx.fillRect(0, 0, 800, 450);
-    snake.forEach((p, i) => { ctx.fillStyle = i ? '#2da96b' : '#b5f36a'; ctx.fillRect(p.x * 20 + 1, p.y * 20 + 1, 18, 18); });
-    ctx.fillStyle = '#ff6d82'; ctx.fillRect(food.x * 20 + 3, food.y * 20 + 3, 14, 14);
-    ctx.fillStyle = 'white'; ctx.font = '18px system-ui'; ctx.fillText('PONTOS: ' + score, 18, 28);
-    if (over) {
-      ctx.fillStyle = '#000b'; ctx.fillRect(0, 0, 800, 450);
-      ctx.fillStyle = 'white'; ctx.font = 'bold 38px system-ui'; ctx.textAlign = 'center';
-      ctx.fillText('FIM DE JOGO', 400, 210);
-      ctx.font = '18px system-ui'; ctx.fillText('Clique no card do Snake para jogar novamente', 400, 250);
-      ctx.textAlign = 'left'; return;
-    }
-    gameLoop = requestAnimationFrame(frame);
-  }
-  gameLoop = requestAnimationFrame(frame);
-}
-
-function pongGame() {
-  const { ctx } = setupCanvas('pong'); inputSetup();
-  let ball = { x: 400, y: 225, vx: 5, vy: 3 }, p = 190, ai = 190, score = 0, enemy = 0;
-  function frame() {
-    ctx.fillStyle = '#07100b'; ctx.fillRect(0, 0, 800, 450);
-    ctx.fillStyle = '#345242'; for (let y = 0; y < 450; y += 28) ctx.fillRect(397, y, 6, 14);
-    if (keys.arrowup || keys.w) p -= 7;
-    if (keys.arrowdown || keys.s) p += 7;
-    p = Math.max(0, Math.min(360, p));
-    ai += ((ball.y - 45) - ai) * .055;
-    ctx.fillStyle = '#b5f36a'; ctx.fillRect(25, p, 12, 90);
-    ctx.fillStyle = '#9b7cff'; ctx.fillRect(763, ai, 12, 90);
-    ctx.beginPath(); ctx.arc(ball.x, ball.y, 9, 0, Math.PI * 2); ctx.fillStyle = 'white'; ctx.fill();
-    ball.x += ball.vx; ball.y += ball.vy;
-    if (ball.y < 9 || ball.y > 441) ball.vy *= -1;
-    if (ball.x < 45 && ball.y > p && ball.y < p + 90) { ball.vx = Math.abs(ball.vx) * 1.04; ball.vy += (ball.y - (p + 45)) * .07; }
-    if (ball.x > 755 && ball.y > ai && ball.y < ai + 90) { ball.vx = -Math.abs(ball.vx) * 1.03; }
-    if (ball.x < 0) { enemy++; ball = { x: 400, y: 225, vx: 5, vy: 3 }; }
-    if (ball.x > 800) { score++; ball = { x: 400, y: 225, vx: -5, vy: 3 }; }
-    ctx.fillStyle = 'white'; ctx.font = '26px system-ui'; ctx.fillText(score, 350, 40); ctx.fillText(enemy, 430, 40);
-    gameLoop = requestAnimationFrame(frame);
-  }
-  gameLoop = requestAnimationFrame(frame);
-}
-
-function breakoutGame() {
-  const { ctx } = setupCanvas('breakout'); inputSetup();
-  let x = 400, y = 350, vx = 4, vy = -4, p = 340, bricks = [];
-  for (let r = 0; r < 4; r++) for (let i = 0; i < 10; i++) bricks.push({ x: 35 + i * 74, y: 55 + r * 29, on: true, color: ['#56e39b', '#b5f36a', '#9b7cff', '#57b9d9'][r] });
-  function frame() {
-    ctx.fillStyle = '#07100b'; ctx.fillRect(0, 0, 800, 450);
-    if (keys.arrowleft || keys.a) p -= 8;
-    if (keys.arrowright || keys.d) p += 8;
-    p = Math.max(0, Math.min(700, p));
-    ctx.fillStyle = '#b5f36a'; ctx.fillRect(p, 405, 100, 12);
-    ctx.beginPath(); ctx.arc(x, y, 8, 0, 7); ctx.fillStyle = 'white'; ctx.fill();
-    bricks.forEach(b => {
-      if (b.on) {
-        ctx.fillStyle = b.color; ctx.fillRect(b.x, b.y, 65, 18);
-        if (x > b.x && x < b.x + 65 && y > b.y && y < b.y + 18) { b.on = false; vy *= -1; }
-      }
-    });
-    x += vx; y += vy;
-    if (x < 8 || x > 792) vx *= -1;
-    if (y < 8) vy *= -1;
-    if (y > 397 && x > p && x < p + 100) vy = -Math.abs(vy);
-    if (y > 460) { x = 400; y = 350; vx = 4; vy = -4; }
-    if (bricks.every(b => !b.on)) { ctx.fillStyle = 'white'; ctx.font = 'bold 36px system-ui'; ctx.fillText('VOCÊ VENCEU!', 280, 250); return; }
-    gameLoop = requestAnimationFrame(frame);
-  }
-  gameLoop = requestAnimationFrame(frame);
-}
-
-function spaceGame() {
-  const { ctx } = setupCanvas('space'); inputSetup();
-  let x = 400, y = 380, rocks = [], score = 0, tick = 0, dead = false;
-  function frame() {
-    ctx.fillStyle = '#070914'; ctx.fillRect(0, 0, 800, 450);
-    ctx.fillStyle = '#fff'; for (let i = 0; i < 45; i++) { let sx = (i * 137) % 800, sy = (i * 67 + tick * .5) % 450; ctx.fillRect(sx, sy, 2, 2); }
-    if (!dead) {
-      if (keys.arrowleft || keys.a) x -= 6;
-      if (keys.arrowright || keys.d) x += 6;
-      if (keys.arrowup || keys.w) y -= 5;
-      if (keys.arrowdown || keys.s) y += 5;
-      x = Math.max(18, Math.min(782, x)); y = Math.max(18, Math.min(432, y));
-      tick++;
-      if (tick % 32 === 0) rocks.push({ x: Math.random() * 780, y: -20, r: 10 + Math.random() * 13, v: 2 + Math.random() * 3 });
-      rocks.forEach(r => { r.y += r.v; if (Math.hypot(x - r.x, y - r.y) < r.r + 13) dead = true; });
-      rocks = rocks.filter(r => r.y < 480); score++;
-    }
-    ctx.fillStyle = '#56e39b'; ctx.beginPath(); ctx.moveTo(x, y - 18); ctx.lineTo(x - 14, y + 15); ctx.lineTo(x + 14, y + 15); ctx.fill();
-    rocks.forEach(r => { ctx.fillStyle = '#a58bff'; ctx.beginPath(); ctx.arc(r.x, r.y, r.r, 0, 7); ctx.fill(); });
-    ctx.fillStyle = 'white'; ctx.font = '18px system-ui'; ctx.fillText('SCORE ' + Math.floor(score / 5), 18, 28);
-    if (dead) { ctx.fillStyle = '#000b'; ctx.fillRect(0, 0, 800, 450); ctx.fillStyle = 'white'; ctx.font = 'bold 38px system-ui'; ctx.textAlign = 'center'; ctx.fillText('NAVE DESTRUÍDA', 400, 220); ctx.textAlign = 'left'; return; }
-    gameLoop = requestAnimationFrame(frame);
-  }
-  gameLoop = requestAnimationFrame(frame);
-}
-
-function memoryGame() {
-  stop(); currentGame = 'memory';
-  $('playerTitle').textContent = 'Pixel Memory';
-  $('playerSubtitle').textContent = 'Encontre os pares';
-  $('screen').innerHTML = '<div style="width:100%;height:100%;min-height:420px;padding:22px;background:#07100b;display:flex;flex-direction:column;align-items:center;justify-content:center"><div id="memScore" style="margin-bottom:15px;color:#b5f36a">Pares encontrados: 0 / 6</div><div id="memGrid" style="display:grid;grid-template-columns:repeat(4,minmax(55px,90px));gap:10px"></div></div>';
-  const icons = ['👾', '🚀', '🍄', '💎', '🎮', '⭐'], cards = [...icons, ...icons].sort(() => Math.random() - .5);
-  let open = [], matched = 0, lock = false;
-  $('memGrid').innerHTML = cards.map((v, i) => `<button data-i="${i}" style="height:80px;border-radius:12px;background:#1c3024;border:1px solid #395b44;color:white;font-size:30px">?</button>`).join('');
-  $('memGrid').querySelectorAll('button').forEach(b => b.onclick = () => {
-    if (lock || b.textContent !== '?') return;
-    let i = +b.dataset.i; b.textContent = cards[i]; open.push(b);
-    if (open.length === 2) {
-      if (open[0].textContent === open[1].textContent) { matched++; open = []; $('memScore').textContent = `Pares encontrados: ${matched} / 6`; }
-      else { lock = true; setTimeout(() => { open.forEach(x => x.textContent = '?'); open = []; lock = false; }, 650); }
-    }
-  });
-}
-
 $('startDefault').onclick = () => launch(pick(games).id);
 $('stopGame').onclick = stop;
-$('fullscreen').onclick = () => { const el = $('screen'); if (el.requestFullscreen) el.requestFullscreen(); };
-
-document.querySelectorAll('[data-key]').forEach(b => {
-  const k = b.dataset.key;
-  const press = e => { e.preventDefault(); keys[k] = true; };
-  const release = e => { e.preventDefault(); keys[k] = false; };
-  b.addEventListener('pointerdown', press); b.addEventListener('pointerup', release);
-  b.addEventListener('pointerleave', release); b.addEventListener('pointercancel', release);
-});
+$('fullscreen').onclick = () => {
+  const el = $('screen');
+  if (el.requestFullscreen) el.requestFullscreen();
+};
 
 renderFilters();
 render();
