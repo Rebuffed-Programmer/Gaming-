@@ -232,7 +232,7 @@ body.playing .game-stage{
   <div class="section-head">
    <div>
     <h2>Catálogo pronto para jogar</h2>
-    <p>Clique em qualquer card para iniciar direto no emulador; ao voltar, o jogo e o som encerram completamente.</p>
+    <p>Clique em qualquer card para iniciar direto no emulador; ao voltar, a página reseta limpa sem tela preta ou som preso.</p>
    </div>
    <div class="filters" id="filterBar"></div>
   </div>
@@ -242,7 +242,7 @@ body.playing .game-stage{
 
 <footer><div class="wrap footer-in"><span>GAME+ · GB, GBC, GBA, NES & SNES</span><span>Uma plataforma independente · © Game+</span></div></footer>
 
-<!-- TELA DEDICADA DO JOGO (FICA VISÍVEL APENAS QUANDO UM JOGO É INICIADO) -->
+<!-- TELA DEDICADA DO JOGO (FICA VISÍVEL APENAS QUANDO UM JOGO ESTÁ ATIVO) -->
 <div class="game-stage" id="gameStage" aria-label="Tela do jogo">
  <div class="stage-bar">
   <button class="back-btn" id="backToMenu">← Voltar ao menu</button>
@@ -257,22 +257,6 @@ body.playing .game-stage{
 <div class="toast" id="toast"></div>
 
 <script>
-// ============================================================================
-// RASTREADOR DE ÁUDIO (GARANTE QUE O SOM PARE 100% AO FECHAR O JOGO)
-// ============================================================================
-const activeAudioContexts = new Set();
-const NativeAudioContext = window.AudioContext || window.webkitAudioContext;
-if (NativeAudioContext) {
-  const WrappedAudioContext = function(...args) {
-    const ctx = new NativeAudioContext(...args);
-    activeAudioContexts.add(ctx);
-    return ctx;
-  };
-  WrappedAudioContext.prototype = NativeAudioContext.prototype;
-  window.AudioContext = WrappedAudioContext;
-  if (window.webkitAudioContext) window.webkitAudioContext = WrappedAudioContext;
-}
-
 // ============================================================================
 // FORMATOS SUPORTADOS: GB, GBC, GBA, NES e SNES (.smc / .sfc)
 // ============================================================================
@@ -346,10 +330,10 @@ const games = [
   }
 ];
 
+const SESSION_KEY = 'gameplus_active_session';
 let activeFilter = 'Todos';
 let favorites = JSON.parse(localStorage.getItem('gameplus_favs') || '[]');
 let favoritesOnly = false;
-let activeBlobUrl = null;
 
 const $ = id => document.getElementById(id);
 
@@ -446,83 +430,16 @@ function setRandom() {
   document.querySelectorAll('.banner')[1].onclick = () => launch(b.id);
 }
 
-// ============================================================================
-// ENCERRAMENTO COMPLETO (MATA ÁUDIO, CANVAS, LOOPS E VARIÁVEIS DO EMULADOR)
-// ============================================================================
-function closeGame() {
-  // 1. Encerra qualquer contexto de áudio ativo imediatamente
-  activeAudioContexts.forEach(ctx => {
-    try {
-      if (ctx && ctx.state !== 'closed') ctx.close();
-    } catch (_) {}
-  });
-  activeAudioContexts.clear();
-
-  // 2. Pausa e remove qualquer tag <audio> ou <video> injetada
-  document.querySelectorAll('audio, video').forEach(media => {
-    try { media.pause(); media.src = ''; media.remove(); } catch (_) {}
-  });
-
-  // 3. Tenta chamar métodos internos de saída/pausa do EmulatorJS se existirem
-  try {
-    if (window.EJS_emulator) {
-      if (typeof window.EJS_emulator.pause === 'function') window.EJS_emulator.pause();
-      if (window.EJS_emulator.gameManager && typeof window.EJS_emulator.gameManager.exit === 'function') {
-        window.EJS_emulator.gameManager.exit();
-      }
-    }
-  } catch (_) {}
-
-  // 4. Libera memória da ROM local se houver
-  if (activeBlobUrl) {
-    URL.revokeObjectURL(activeBlobUrl);
-    activeBlobUrl = null;
-  }
-
-  // 5. Remove scripts e globais do EmulatorJS
-  document.querySelectorAll('script[data-ejs]').forEach(s => s.remove());
-  Object.keys(window).forEach(k => {
-    if (k.startsWith('EJS_')) {
-      try { delete window[k]; } catch (_) { window[k] = undefined; }
-    }
-  });
-
-  // 6. Recria o contêiner da tela do zero para destruir canvas e ouvintes internos
-  const oldScreen = $('stageScreen');
-  if (oldScreen) {
-    const freshScreen = document.createElement('div');
-    freshScreen.className = 'stage-screen';
-    freshScreen.id = 'stageScreen';
-    oldScreen.replaceWith(freshScreen);
-  }
-
-  document.body.classList.remove('playing');
+// Salva a sessão na sessionStorage e recarrega a página para o EmulatorJS abrir limpo
+function openCleanSession(sessionData) {
+  sessionStorage.setItem(SESSION_KEY, JSON.stringify(sessionData));
+  location.reload();
 }
 
-// Esconde tudo e abre SOMENTE o jogo + controles do emulador na tela
-function startEmulator({ title, badge, core, url }) {
-  closeGame();
-
-  $('stageTitle').textContent = title;
-  $('stageBadge').textContent = badge;
-  $('stageScreen').innerHTML = '<div id="emulator"></div>';
-  document.body.classList.add('playing');
-
-  window.EJS_player = '#emulator';
-  window.EJS_core = core;
-  window.EJS_gameUrl = url;
-  window.EJS_pathtodata = 'https://cdn.emulatorjs.org/stable/data/';
-  window.EJS_startOnLoaded = true;
-  window.EJS_color = '#56e39b';
-
-  const s = document.createElement('script');
-  s.dataset.ejs = 'true';
-  s.src = 'https://cdn.emulatorjs.org/stable/data/loader.js?v=' + Date.now();
-  s.onerror = () => {
-    closeGame();
-    toast('Não foi possível carregar o emulador. Verifique sua conexão.');
-  };
-  document.body.appendChild(s);
+// Limpa a sessão e recarrega a página para encerrar 100% o emulador e o som
+function closeGame() {
+  sessionStorage.removeItem(SESSION_KEY);
+  location.reload();
 }
 
 // Inicia um jogo pronto do catálogo
@@ -535,7 +452,7 @@ function launch(id) {
     return;
   }
 
-  startEmulator({
+  openCleanSession({
     title: game.title,
     badge: `${info.system} · .${info.ext}`,
     core: info.core,
@@ -555,16 +472,60 @@ $('romInput').onchange = e => {
     return;
   }
 
-  const blobUrl = URL.createObjectURL(file);
-  startEmulator({
-    title: file.name.replace(/\.[^/.]+$/, ''),
-    badge: `${info.system} · .${info.ext}`,
-    core: info.core,
-    url: blobUrl
-  });
-  activeBlobUrl = blobUrl;
+  const reader = new FileReader();
+  reader.onload = () => {
+    openCleanSession({
+      title: file.name.replace(/\.[^/.]+$/, ''),
+      badge: `${info.system} · .${info.ext}`,
+      core: info.core,
+      dataUrl: reader.result
+    });
+  };
+  reader.readAsDataURL(file);
   e.target.value = '';
 };
+
+// Se houver um jogo salvo na sessão atual, monta o player imediatamente após o reload
+function bootSessionIfAny() {
+  const raw = sessionStorage.getItem(SESSION_KEY);
+  if (!raw) return false;
+
+  let session = null;
+  try {
+    session = JSON.parse(raw);
+  } catch (_) {
+    sessionStorage.removeItem(SESSION_KEY);
+    return false;
+  }
+
+  const gameUrl = session.url || session.dataUrl;
+  if (!session || !session.core || !gameUrl) {
+    sessionStorage.removeItem(SESSION_KEY);
+    return false;
+  }
+
+  $('stageTitle').textContent = session.title || 'Jogo';
+  $('stageBadge').textContent = session.badge || 'ROM';
+  $('stageScreen').innerHTML = '<div id="emulator"></div>';
+  document.body.classList.add('playing');
+
+  window.EJS_player = '#emulator';
+  window.EJS_core = session.core;
+  window.EJS_gameUrl = gameUrl;
+  window.EJS_pathtodata = 'https://cdn.emulatorjs.org/stable/data/';
+  window.EJS_startOnLoaded = true;
+  window.EJS_color = '#56e39b';
+
+  const s = document.createElement('script');
+  s.src = 'https://cdn.emulatorjs.org/stable/data/loader.js';
+  s.onerror = () => {
+    sessionStorage.removeItem(SESSION_KEY);
+    document.body.classList.remove('playing');
+    toast('Não foi possível carregar o emulador. Verifique sua conexão.');
+  };
+  document.body.appendChild(s);
+  return true;
+}
 
 $('backToMenu').onclick = closeGame;
 
@@ -574,9 +535,11 @@ window.addEventListener('keydown', e => {
   }
 });
 
-renderFilters();
-render();
-setRandom();
+if (!bootSessionIfAny()) {
+  renderFilters();
+  render();
+  setRandom();
+}
 </script>
 </body>
 </html>
