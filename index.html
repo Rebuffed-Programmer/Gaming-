@@ -334,6 +334,7 @@ const SESSION_KEY = 'gameplus_active_session';
 let activeFilter = 'Todos';
 let favorites = JSON.parse(localStorage.getItem('gameplus_favs') || '[]');
 let favoritesOnly = false;
+let currentBlobUrl = null;
 
 const $ = id => document.getElementById(id);
 
@@ -430,19 +431,42 @@ function setRandom() {
   document.querySelectorAll('.banner')[1].onclick = () => launch(b.id);
 }
 
-// Salva a sessão na sessionStorage e recarrega a página para o EmulatorJS abrir limpo
-function openCleanSession(sessionData) {
-  sessionStorage.setItem(SESSION_KEY, JSON.stringify(sessionData));
-  location.reload();
+// Monta a instância limpa do EmulatorJS na tela dedicada
+function mountEmulator({ title, badge, core, gameUrl, onFail }) {
+  $('stageTitle').textContent = title || 'Jogo';
+  $('stageBadge').textContent = badge || 'ROM';
+  $('stageScreen').innerHTML = '<div id="emulator"></div>';
+  document.body.classList.add('playing');
+
+  window.EJS_player = '#emulator';
+  window.EJS_core = core;
+  window.EJS_gameUrl = gameUrl;
+  window.EJS_pathtodata = 'https://cdn.emulatorjs.org/stable/data/';
+  window.EJS_startOnLoaded = true;
+  window.EJS_color = '#56e39b';
+
+  const s = document.createElement('script');
+  s.src = 'https://cdn.emulatorjs.org/stable/data/loader.js';
+  s.onerror = () => {
+    if (typeof onFail === 'function') onFail();
+    sessionStorage.removeItem(SESSION_KEY);
+    document.body.classList.remove('playing');
+    toast('Não foi possível carregar o emulador. Verifique sua conexão.');
+  };
+  document.body.appendChild(s);
 }
 
 // Limpa a sessão e recarrega a página para encerrar 100% o emulador e o som
 function closeGame() {
+  if (currentBlobUrl) {
+    URL.revokeObjectURL(currentBlobUrl);
+    currentBlobUrl = null;
+  }
   sessionStorage.removeItem(SESSION_KEY);
   location.reload();
 }
 
-// Inicia um jogo pronto do catálogo
+// Inicia um jogo pronto do catálogo com reload limpo
 function launch(id) {
   const game = games.find(g => g.id === id);
   if (!game) return;
@@ -452,15 +476,14 @@ function launch(id) {
     return;
   }
 
-  openCleanSession({
-    title: game.title,
-    badge: `${info.system} · .${info.ext}`,
-    core: info.core,
-    url: game.romUrl
-  });
+  sessionStorage.setItem(SESSION_KEY, JSON.stringify({
+    mode: 'catalog',
+    id: game.id
+  }));
+  location.reload();
 }
 
-// Inicia um arquivo ROM local (.gb, .gbc, .gba, .nes, .smc, .sfc)
+// Inicia um arquivo ROM local (.gb, .gbc, .gba, .nes, .smc, .sfc) via Blob URL
 $('romInput').onchange = e => {
   const file = e.target.files[0];
   if (!file) return;
@@ -472,20 +495,30 @@ $('romInput').onchange = e => {
     return;
   }
 
-  const reader = new FileReader();
-  reader.onload = () => {
-    openCleanSession({
-      title: file.name.replace(/\.[^/.]+$/, ''),
-      badge: `${info.system} · .${info.ext}`,
-      core: info.core,
-      dataUrl: reader.result
-    });
-  };
-  reader.readAsDataURL(file);
+  if (currentBlobUrl) {
+    URL.revokeObjectURL(currentBlobUrl);
+    currentBlobUrl = null;
+  }
+
+  sessionStorage.removeItem(SESSION_KEY);
+  const blobUrl = URL.createObjectURL(file);
+  currentBlobUrl = blobUrl;
+
+  mountEmulator({
+    title: file.name.replace(/\.[^/.]+$/, ''),
+    badge: `${info.system} · .${info.ext}`,
+    core: info.core,
+    gameUrl: blobUrl,
+    onFail: () => {
+      URL.revokeObjectURL(blobUrl);
+      if (currentBlobUrl === blobUrl) currentBlobUrl = null;
+    }
+  });
+
   e.target.value = '';
 };
 
-// Se houver um jogo salvo na sessão atual, monta o player imediatamente após o reload
+// Se houver um jogo salvo na sessão atual, inicia após o reload
 function bootSessionIfAny() {
   const raw = sessionStorage.getItem(SESSION_KEY);
   if (!raw) return false;
@@ -498,32 +531,24 @@ function bootSessionIfAny() {
     return false;
   }
 
-  const gameUrl = session.url || session.dataUrl;
-  if (!session || !session.core || !gameUrl) {
+  if (session?.mode !== 'catalog' || !session.id) {
     sessionStorage.removeItem(SESSION_KEY);
     return false;
   }
 
-  $('stageTitle').textContent = session.title || 'Jogo';
-  $('stageBadge').textContent = session.badge || 'ROM';
-  $('stageScreen').innerHTML = '<div id="emulator"></div>';
-  document.body.classList.add('playing');
-
-  window.EJS_player = '#emulator';
-  window.EJS_core = session.core;
-  window.EJS_gameUrl = gameUrl;
-  window.EJS_pathtodata = 'https://cdn.emulatorjs.org/stable/data/';
-  window.EJS_startOnLoaded = true;
-  window.EJS_color = '#56e39b';
-
-  const s = document.createElement('script');
-  s.src = 'https://cdn.emulatorjs.org/stable/data/loader.js';
-  s.onerror = () => {
+  const game = games.find(g => g.id === session.id);
+  const info = game ? getRomInfo(game.romUrl) : null;
+  if (!game || !info) {
     sessionStorage.removeItem(SESSION_KEY);
-    document.body.classList.remove('playing');
-    toast('Não foi possível carregar o emulador. Verifique sua conexão.');
-  };
-  document.body.appendChild(s);
+    return false;
+  }
+
+  mountEmulator({
+    title: game.title,
+    badge: `${info.system} · .${info.ext}`,
+    core: info.core,
+    gameUrl: game.romUrl
+  });
   return true;
 }
 
