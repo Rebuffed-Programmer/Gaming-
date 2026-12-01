@@ -268,219 +268,1100 @@ const FORMATS = {
 const GBA_JS_RAW_BASE = 'https://raw.githubusercontent.com/ayvacs/gba.js.org/main/binaries/';
 
 // ============================================================================
-// CATÁLOGO DE JOGOS PRONTOS (GB, GBC, GBA, NES E SNES)
+// CATÁLOGO COMPLETO (42 JOGOS DA LISTA)
 // ============================================================================
 const games = [
   {
-    id: 'celeste-gba',
-    title: 'Celeste Classic',
-    genre: 'Plataforma',
+    id: 'advancewars2',
+    title: 'Advance Wars 2: Black Hole Rising',
+    genre: 'Estratégia',
+    cover: '',
     coverSvg: `<svg class="boxart" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <linearGradient id="cg1" x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id="g_0" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stop-color="#1b1446"/>
-          <stop offset="55%" stop-color="#4b2e7a"/>
-          <stop offset="100%" stop-color="#e85d75"/>
+          <stop offset="55%" stop-color="#5a2d82"/>
+          <stop offset="100%" stop-color="#ff6b8b"/>
         </linearGradient>
       </defs>
-      <rect width="400" height="280" fill="url(#cg1)"/>
-      <polygon points="0,280 135,115 245,280" fill="#291d54"/>
-      <polygon points="150,280 285,95 400,280" fill="#1b123b"/>
-      <polygon points="135,115 112,143 135,137 156,144" fill="#fff"/>
-      <polygon points="285,95 258,131 285,123 310,132" fill="#ffd6e0"/>
-      <rect x="24" y="22" width="66" height="24" rx="6" fill="#0d0a1f" stroke="#ff7aa2" stroke-width="1.5"/>
-      <text x="57" y="38" fill="#ff9ebb" font-size="11" font-weight="800" text-anchor="middle" font-family="sans-serif">GBA</text>
-      <text x="200" y="74" fill="#ffffff" font-size="30" font-weight="900" text-anchor="middle" letter-spacing="3" font-family="sans-serif">CELESTE</text>
-      <text x="200" y="98" fill="#ffd6e0" font-size="12" font-weight="700" text-anchor="middle" letter-spacing="4" font-family="sans-serif">CLASSIC EDITION</text>
+      <rect width="400" height="280" fill="url(#g_0)"/>
+      <polygon points="0,280 120,135 230,280" fill="#00000033"/>
+      <polygon points="170,280 295,115 400,280" fill="#00000044"/>
+      <circle cx="325" cy="68" r="42" fill="#ff6b8b" opacity="0.22"/>
+      <rect x="20" y="18" width="54" height="22" rx="6" fill="#090d0b" stroke="#ff6b8b" stroke-width="1.5"/>
+      <text x="47" y="33" fill="#ff6b8b" font-size="10" font-weight="800" text-anchor="middle" font-family="sans-serif">GBA</text>
+      <text x="200" y="128" fill="#ffffff" font-size="23" font-weight="900" text-anchor="middle" font-family="sans-serif">Advance Wars 2</text>
+      <text x="200" y="158" fill="#ffd6e0" font-size="16" font-weight="800" text-anchor="middle" font-family="sans-serif">ESTRATÉGIA</text>
+      <rect x="125" y="192" width="150" height="26" rx="13" fill="#00000066" stroke="#ffffff33"/>
+      <text x="200" y="209" fill="#ffffff" font-size="10" font-weight="800" letter-spacing="2" text-anchor="middle" font-family="sans-serif">ESTRATÉGIA</text>
     </svg>`,
-    romUrl: 'https://cdn.jsdelivr.net/gh/JeffRuLz/Celeste-Classic-GBA@master/celeste.gba'
+    romUrl: `${GBA_JS_RAW_BASE}advancewars2.gba`
   },
   {
-    id: 'apotris-gba',
-    title: 'Apotris',
-    genre: 'Puzzle',
-    coverSvg: `<svg class="boxart" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="ag1" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#0d1b2a"/>
-          <stop offset="100%" stop-color="#1b263b"/>
-        </linearGradient>
-      </defs>
-      <rect width="400" height="280" fill="url(#ag1)"/>
-      <g stroke="#2d3e57" stroke-width="1">
-        <line x1="80" y1="0" x2="80" y2="280"/><line x1="160" y1="0" x2="160" y2="280"/>
-        <line x1="240" y1="0" x2="240" y2="280"/><line x1="320" y1="0" x2="320" y2="280"/>
-        <line x1="0" y1="70" x2="400" y2="70"/><line x1="0" y1="140" x2="400" y2="140"/><line x1="0" y1="210" x2="400" y2="210"/>
-      </g>
-      <rect x="120" y="150" width="38" height="38" rx="4" fill="#56e39b"/>
-      <rect x="160" y="150" width="38" height="38" rx="4" fill="#56e39b"/>
-      <rect x="200" y="150" width="38" height="38" rx="4" fill="#56e39b"/>
-      <rect x="160" y="110" width="38" height="38" rx="4" fill="#56e39b"/>
-      <rect x="240" y="188" width="38" height="38" rx="4" fill="#9b7cff"/>
-      <rect x="278" y="188" width="38" height="38" rx="4" fill="#9b7cff"/>
-      <rect x="278" y="150" width="38" height="38" rx="4" fill="#9b7cff"/>
-      <rect x="24" y="22" width="66" height="24" rx="6" fill="#09121c" stroke="#56e39b" stroke-width="1.5"/>
-      <text x="57" y="38" fill="#56e39b" font-size="11" font-weight="800" text-anchor="middle" font-family="sans-serif">GBA</text>
-      <text x="200" y="78" fill="#ffffff" font-size="34" font-weight="900" text-anchor="middle" letter-spacing="4" font-family="sans-serif">APOTRIS</text>
-    </svg>`,
-    romUrl: 'https://cdn.jsdelivr.net/gh/akouzoukos/apotris@main/Apotris-v4.0.2GBA.gba'
-  },
-  {
-    id: 'advance-wars-gba-js',
-    title: 'Advance Wars (gba.js.org)',
-    genre: 'Estratégia',
-    coverSvg: `<svg class="boxart" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="aw1" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#1f3a1d"/>
-          <stop offset="50%" stop-color="#3a5a27"/>
-          <stop offset="100%" stop-color="#192836"/>
-        </linearGradient>
-      </defs>
-      <rect width="400" height="280" fill="url(#aw1)"/>
-      <polygon points="0,280 0,190 140,145 260,200 400,150 400,280" fill="#132214"/>
-      <rect x="125" y="152" width="120" height="30" rx="6" fill="#b5f36a"/>
-      <rect x="148" y="132" width="62" height="22" rx="4" fill="#88c942"/>
-      <rect x="210" y="139" width="64" height="8" rx="3" fill="#e2ffba"/>
-      <circle cx="145" cy="184" r="11" fill="#1b2618"/>
-      <circle cx="185" cy="184" r="11" fill="#1b2618"/>
-      <circle cx="225" cy="184" r="11" fill="#1b2618"/>
-      <rect x="24" y="22" width="66" height="24" rx="6" fill="#0d170e" stroke="#b5f36a" stroke-width="1.5"/>
-      <text x="57" y="38" fill="#b5f36a" font-size="11" font-weight="800" text-anchor="middle" font-family="sans-serif">GBA</text>
-      <text x="200" y="74" fill="#ffffff" font-size="28" font-weight="900" text-anchor="middle" letter-spacing="2" font-family="sans-serif">ADVANCE WARS</text>
-      <text x="200" y="98" fill="#d9ff9e" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="3" font-family="sans-serif">TACTICAL COMMAND</text>
-    </svg>`,
-    romUrl: `${GBA_JS_RAW_BASE}advancewars.gba`
-  },
-  {
-    id: 'ucity-gbc',
-    title: 'µCity',
-    genre: 'Estratégia',
-    coverSvg: `<svg class="boxart" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="uc1" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#152b52"/>
-          <stop offset="65%" stop-color="#28588a"/>
-          <stop offset="100%" stop-color="#3caea3"/>
-        </linearGradient>
-      </defs>
-      <rect width="400" height="280" fill="url(#uc1)"/>
-      <rect x="45" y="135" width="52" height="145" fill="#10203d"/>
-      <rect x="108" y="105" width="64" height="175" fill="#18325e"/>
-      <rect x="184" y="145" width="56" height="135" fill="#12274a"/>
-      <rect x="252" y="118" width="68" height="162" fill="#1c3a6e"/>
-      <rect x="330" y="155" width="42" height="125" fill="#10203d"/>
-      <g fill="#ffe66d">
-        <rect x="120" y="120" width="10" height="10"/><rect x="142" y="120" width="10" height="10"/>
-        <rect x="120" y="142" width="10" height="10"/><rect x="142" y="142" width="10" height="10"/>
-        <rect x="266" y="134" width="10" height="10"/><rect x="288" y="134" width="10" height="10"/>
-        <rect x="266" y="156" width="10" height="10"/><rect x="288" y="156" width="10" height="10"/>
-      </g>
-      <rect x="24" y="22" width="66" height="24" rx="6" fill="#0b172b" stroke="#70e1ff" stroke-width="1.5"/>
-      <text x="57" y="38" fill="#70e1ff" font-size="11" font-weight="800" text-anchor="middle" font-family="sans-serif">GBC</text>
-      <text x="200" y="76" fill="#ffffff" font-size="32" font-weight="900" text-anchor="middle" letter-spacing="2" font-family="sans-serif">µCITY</text>
-    </svg>`,
-    romUrl: 'https://cdn.jsdelivr.net/gh/AntonioND/ucity@master/ucity.gbc'
-  },
-  {
-    id: 'tobu-gb',
-    title: 'Tobu Tobu Girl',
+    id: 'aladdin',
+    title: 'Disney\'s Aladdin',
     genre: 'Plataforma',
+    cover: '',
     coverSvg: `<svg class="boxart" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <linearGradient id="tg1" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#2c3e27"/>
-          <stop offset="100%" stop-color="#6b8e4e"/>
+        <linearGradient id="g_1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#0f2b46"/>
+          <stop offset="55%" stop-color="#1d5c8a"/>
+          <stop offset="100%" stop-color="#4ecdc4"/>
         </linearGradient>
       </defs>
-      <rect width="400" height="280" fill="url(#tg1)"/>
-      <circle cx="315" cy="68" r="34" fill="#e8f5c8" opacity="0.9"/>
-      <ellipse cx="195" cy="175" rx="44" ry="34" fill="#f2f7e6"/>
-      <polygon points="164,148 156,118 182,142" fill="#f2f7e6"/>
-      <polygon points="224,148 234,118 208,142" fill="#f2f7e6"/>
-      <circle cx="180" cy="172" r="5" fill="#1d2919"/>
-      <circle cx="210" cy="172" r="5" fill="#1d2919"/>
-      <rect x="24" y="22" width="66" height="24" rx="6" fill="#182415" stroke="#d4f28a" stroke-width="1.5"/>
-      <text x="57" y="38" fill="#d4f28a" font-size="11" font-weight="800" text-anchor="middle" font-family="sans-serif">GB</text>
-      <text x="200" y="76" fill="#ffffff" font-size="25" font-weight="900" text-anchor="middle" letter-spacing="2" font-family="sans-serif">TOBU TOBU GIRL</text>
+      <rect width="400" height="280" fill="url(#g_1)"/>
+      <polygon points="0,280 120,135 230,280" fill="#00000033"/>
+      <polygon points="170,280 295,115 400,280" fill="#00000044"/>
+      <circle cx="325" cy="68" r="42" fill="#4ecdc4" opacity="0.22"/>
+      <rect x="20" y="18" width="54" height="22" rx="6" fill="#090d0b" stroke="#4ecdc4" stroke-width="1.5"/>
+      <text x="47" y="33" fill="#4ecdc4" font-size="10" font-weight="800" text-anchor="middle" font-family="sans-serif">GBA</text>
+      <text x="200" y="128" fill="#ffffff" font-size="23" font-weight="900" text-anchor="middle" font-family="sans-serif">Disney's Aladdin</text>
+      <text x="200" y="158" fill="#d9fffb" font-size="16" font-weight="800" text-anchor="middle" font-family="sans-serif">PLATAFORMA</text>
+      <rect x="125" y="192" width="150" height="26" rx="13" fill="#00000066" stroke="#ffffff33"/>
+      <text x="200" y="209" fill="#ffffff" font-size="10" font-weight="800" letter-spacing="2" text-anchor="middle" font-family="sans-serif">PLATAFORMA</text>
     </svg>`,
-    romUrl: 'https://cdn.jsdelivr.net/gh/SimonLarsen/tobutobugirl@master/tobutobugirl.gb'
+    romUrl: `${GBA_JS_RAW_BASE}aladdin.gba`
   },
   {
-    id: '2048-nes',
-    title: '2048 NES Edition',
-    genre: 'Puzzle',
-    coverSvg: `<svg class="boxart" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="n2048" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#2b1912"/>
-          <stop offset="100%" stop-color="#5c2d18"/>
-        </linearGradient>
-      </defs>
-      <rect width="400" height="280" fill="url(#n2048)"/>
-      <rect x="115" y="112" width="170" height="132" rx="10" fill="#3d2014" stroke="#f7a046" stroke-width="2"/>
-      <rect x="128" y="125" width="68" height="50" rx="6" fill="#f7a046"/>
-      <text x="162" y="157" fill="#2b1912" font-size="22" font-weight="900" text-anchor="middle" font-family="sans-serif">20</text>
-      <rect x="204" y="125" width="68" height="50" rx="6" fill="#ffd166"/>
-      <text x="238" y="157" fill="#2b1912" font-size="22" font-weight="900" text-anchor="middle" font-family="sans-serif">48</text>
-      <rect x="128" y="183" width="144" height="48" rx="6" fill="#ef476f"/>
-      <text x="200" y="214" fill="#ffffff" font-size="18" font-weight="900" text-anchor="middle" letter-spacing="3" font-family="sans-serif">NES EDITION</text>
-      <rect x="24" y="22" width="66" height="24" rx="6" fill="#1c100b" stroke="#ff9f43" stroke-width="1.5"/>
-      <text x="57" y="38" fill="#ff9f43" font-size="11" font-weight="800" text-anchor="middle" font-family="sans-serif">NES</text>
-      <text x="200" y="76" fill="#ffffff" font-size="32" font-weight="900" text-anchor="middle" letter-spacing="3" font-family="sans-serif">2048</text>
-    </svg>`,
-    romUrl: 'https://cdn.jsdelivr.net/gh/tsone/2048-nes@master/2048.nes'
-  },
-  {
-    id: 'flappy-nes',
-    title: 'Flappy Bird NES',
-    genre: 'Arcade',
-    coverSvg: `<svg class="boxart" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="fn1" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#1b4965"/>
-          <stop offset="75%" stop-color="#5fa8d3"/>
-          <stop offset="100%" stop-color="#52b788"/>
-        </linearGradient>
-      </defs>
-      <rect width="400" height="280" fill="url(#fn1)"/>
-      <rect x="0" y="236" width="400" height="44" fill="#74c69d"/>
-      <rect x="75" y="125" width="38" height="111" fill="#40916c" stroke="#1b4332" stroke-width="2"/>
-      <rect x="70" y="115" width="48" height="14" fill="#52b788" stroke="#1b4332" stroke-width="2"/>
-      <rect x="288" y="145" width="38" height="91" fill="#40916c" stroke="#1b4332" stroke-width="2"/>
-      <rect x="283" y="135" width="48" height="14" fill="#52b788" stroke="#1b4332" stroke-width="2"/>
-      <ellipse cx="200" cy="158" rx="24" ry="18" fill="#ffd166" stroke="#1b4332" stroke-width="2"/>
-      <polygon points="222,156 238,162 222,168" fill="#f77f00"/>
-      <circle cx="208" cy="152" r="4" fill="#ffffff"/><circle cx="209" cy="152" r="2" fill="#000000"/>
-      <rect x="24" y="22" width="66" height="24" rx="6" fill="#0f2c3d" stroke="#ffd166" stroke-width="1.5"/>
-      <text x="57" y="38" fill="#ffd166" font-size="11" font-weight="800" text-anchor="middle" font-family="sans-serif">NES</text>
-      <text x="200" y="76" fill="#ffffff" font-size="26" font-weight="900" text-anchor="middle" letter-spacing="2" font-family="sans-serif">FLAPPY BIRD</text>
-    </svg>`,
-    romUrl: 'https://cdn.jsdelivr.net/gh/NiGHTS-1/Flappy-Bird-NES@master/flappy.nes'
-  },
-  {
-    id: 'super-boss-gaiden-snes',
-    title: 'Super Boss Gaiden',
+    id: 'alienhominid',
+    title: 'Alien Hominid',
     genre: 'Ação',
+    cover: '',
     coverSvg: `<svg class="boxart" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <linearGradient id="sbg1" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#2b0d29"/>
-          <stop offset="55%" stop-color="#6b1d4a"/>
-          <stop offset="100%" stop-color="#ff6b35"/>
+        <linearGradient id="g_2" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#2b121c"/>
+          <stop offset="55%" stop-color="#7a1c38"/>
+          <stop offset="100%" stop-color="#ff9f1c"/>
         </linearGradient>
       </defs>
-      <rect width="400" height="280" fill="url(#sbg1)"/>
-      <polygon points="200,118 255,168 200,224 145,168" fill="#170616" stroke="#ff9f1c" stroke-width="3"/>
-      <circle cx="184" cy="162" r="7" fill="#ff2a6d"/>
-      <circle cx="216" cy="162" r="7" fill="#ff2a6d"/>
-      <polygon points="185,186 200,176 215,186" fill="#ff9f1c"/>
-      <rect x="24" y="22" width="66" height="24" rx="6" fill="#1c081b" stroke="#ff9f1c" stroke-width="1.5"/>
-      <text x="57" y="38" fill="#ff9f1c" font-size="11" font-weight="800" text-anchor="middle" font-family="sans-serif">SNES</text>
-      <text x="200" y="72" fill="#ffffff" font-size="25" font-weight="900" text-anchor="middle" letter-spacing="2" font-family="sans-serif">SUPER BOSS GAIDEN</text>
-      <text x="200" y="96" fill="#ffd166" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="3" font-family="sans-serif">16-BIT ACTION</text>
+      <rect width="400" height="280" fill="url(#g_2)"/>
+      <polygon points="0,280 120,135 230,280" fill="#00000033"/>
+      <polygon points="170,280 295,115 400,280" fill="#00000044"/>
+      <circle cx="325" cy="68" r="42" fill="#ff9f1c" opacity="0.22"/>
+      <rect x="20" y="18" width="54" height="22" rx="6" fill="#090d0b" stroke="#ff9f1c" stroke-width="1.5"/>
+      <text x="47" y="33" fill="#ff9f1c" font-size="10" font-weight="800" text-anchor="middle" font-family="sans-serif">GBA</text>
+      <text x="200" y="128" fill="#ffffff" font-size="23" font-weight="900" text-anchor="middle" font-family="sans-serif">Alien Hominid</text>
+      <text x="200" y="158" fill="#ffe5b4" font-size="16" font-weight="800" text-anchor="middle" font-family="sans-serif">AÇÃO</text>
+      <rect x="125" y="192" width="150" height="26" rx="13" fill="#00000066" stroke="#ffffff33"/>
+      <text x="200" y="209" fill="#ffffff" font-size="10" font-weight="800" letter-spacing="2" text-anchor="middle" font-family="sans-serif">AÇÃO</text>
     </svg>`,
-    romUrl: 'https://cdn.jsdelivr.net/gh/chronosv2/Super-Boss-Gaiden@master/Super%20Boss%20Gaiden.sfc'
+    romUrl: `${GBA_JS_RAW_BASE}alienhominid.gba`
+  },
+  {
+    id: 'bomberman_max2blue',
+    title: 'Bomberman Max 2: Blue Advance',
+    genre: 'Puzzle',
+    cover: '',
+    coverSvg: `<svg class="boxart" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g_3" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#122e21"/>
+          <stop offset="55%" stop-color="#1e6b48"/>
+          <stop offset="100%" stop-color="#b5f36a"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="280" fill="url(#g_3)"/>
+      <polygon points="0,280 120,135 230,280" fill="#00000033"/>
+      <polygon points="170,280 295,115 400,280" fill="#00000044"/>
+      <circle cx="325" cy="68" r="42" fill="#b5f36a" opacity="0.22"/>
+      <rect x="20" y="18" width="54" height="22" rx="6" fill="#090d0b" stroke="#b5f36a" stroke-width="1.5"/>
+      <text x="47" y="33" fill="#b5f36a" font-size="10" font-weight="800" text-anchor="middle" font-family="sans-serif">GBA</text>
+      <text x="200" y="128" fill="#ffffff" font-size="23" font-weight="900" text-anchor="middle" font-family="sans-serif">Bomberman Max 2</text>
+      <text x="200" y="158" fill="#e8ffc2" font-size="16" font-weight="800" text-anchor="middle" font-family="sans-serif">PUZZLE</text>
+      <rect x="125" y="192" width="150" height="26" rx="13" fill="#00000066" stroke="#ffffff33"/>
+      <text x="200" y="209" fill="#ffffff" font-size="10" font-weight="800" letter-spacing="2" text-anchor="middle" font-family="sans-serif">PUZZLE</text>
+    </svg>`,
+    romUrl: `${GBA_JS_RAW_BASE}bomberman_max2blue.gba`
+  },
+  {
+    id: 'bomberman_tournament',
+    title: 'Bomberman Tournament',
+    genre: 'Ação',
+    cover: '',
+    coverSvg: `<svg class="boxart" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g_4" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#2a1b3d"/>
+          <stop offset="55%" stop-color="#5b2c83"/>
+          <stop offset="100%" stop-color="#9b7cff"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="280" fill="url(#g_4)"/>
+      <polygon points="0,280 120,135 230,280" fill="#00000033"/>
+      <polygon points="170,280 295,115 400,280" fill="#00000044"/>
+      <circle cx="325" cy="68" r="42" fill="#9b7cff" opacity="0.22"/>
+      <rect x="20" y="18" width="54" height="22" rx="6" fill="#090d0b" stroke="#9b7cff" stroke-width="1.5"/>
+      <text x="47" y="33" fill="#9b7cff" font-size="10" font-weight="800" text-anchor="middle" font-family="sans-serif">GBA</text>
+      <text x="200" y="128" fill="#ffffff" font-size="23" font-weight="900" text-anchor="middle" font-family="sans-serif">Bomberman Tournament</text>
+      <text x="200" y="158" fill="#e6deff" font-size="16" font-weight="800" text-anchor="middle" font-family="sans-serif">AÇÃO</text>
+      <rect x="125" y="192" width="150" height="26" rx="13" fill="#00000066" stroke="#ffffff33"/>
+      <text x="200" y="209" fill="#ffffff" font-size="10" font-weight="800" letter-spacing="2" text-anchor="middle" font-family="sans-serif">AÇÃO</text>
+    </svg>`,
+    romUrl: `${GBA_JS_RAW_BASE}bomberman_tournament.gba`
+  },
+  {
+    id: 'bubblebobble',
+    title: 'Bubble Bobble: Old & New',
+    genre: 'Arcade',
+    cover: '',
+    coverSvg: `<svg class="boxart" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g_5" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#331d10"/>
+          <stop offset="55%" stop-color="#8a4219"/>
+          <stop offset="100%" stop-color="#ffbe0b"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="280" fill="url(#g_5)"/>
+      <polygon points="0,280 120,135 230,280" fill="#00000033"/>
+      <polygon points="170,280 295,115 400,280" fill="#00000044"/>
+      <circle cx="325" cy="68" r="42" fill="#ffbe0b" opacity="0.22"/>
+      <rect x="20" y="18" width="54" height="22" rx="6" fill="#090d0b" stroke="#ffbe0b" stroke-width="1.5"/>
+      <text x="47" y="33" fill="#ffbe0b" font-size="10" font-weight="800" text-anchor="middle" font-family="sans-serif">GBA</text>
+      <text x="200" y="128" fill="#ffffff" font-size="23" font-weight="900" text-anchor="middle" font-family="sans-serif">Bubble Bobble</text>
+      <text x="200" y="158" fill="#fff0b3" font-size="16" font-weight="800" text-anchor="middle" font-family="sans-serif">ARCADE</text>
+      <rect x="125" y="192" width="150" height="26" rx="13" fill="#00000066" stroke="#ffffff33"/>
+      <text x="200" y="209" fill="#ffffff" font-size="10" font-weight="800" letter-spacing="2" text-anchor="middle" font-family="sans-serif">ARCADE</text>
+    </svg>`,
+    romUrl: `${GBA_JS_RAW_BASE}bubblebobble.gba`
+  },
+  {
+    id: 'croket1',
+    title: 'Croket! Yume no Bankou Bankou',
+    genre: 'RPG',
+    cover: '',
+    coverSvg: `<svg class="boxart" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g_6" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#1b1446"/>
+          <stop offset="55%" stop-color="#5a2d82"/>
+          <stop offset="100%" stop-color="#ff6b8b"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="280" fill="url(#g_6)"/>
+      <polygon points="0,280 120,135 230,280" fill="#00000033"/>
+      <polygon points="170,280 295,115 400,280" fill="#00000044"/>
+      <circle cx="325" cy="68" r="42" fill="#ff6b8b" opacity="0.22"/>
+      <rect x="20" y="18" width="54" height="22" rx="6" fill="#090d0b" stroke="#ff6b8b" stroke-width="1.5"/>
+      <text x="47" y="33" fill="#ff6b8b" font-size="10" font-weight="800" text-anchor="middle" font-family="sans-serif">GBA</text>
+      <text x="200" y="128" fill="#ffffff" font-size="23" font-weight="900" text-anchor="middle" font-family="sans-serif">Croket! Yume</text>
+      <text x="200" y="158" fill="#ffd6e0" font-size="16" font-weight="800" text-anchor="middle" font-family="sans-serif">no Bankou Bankou</text>
+      <rect x="125" y="192" width="150" height="26" rx="13" fill="#00000066" stroke="#ffffff33"/>
+      <text x="200" y="209" fill="#ffffff" font-size="10" font-weight="800" letter-spacing="2" text-anchor="middle" font-family="sans-serif">RPG</text>
+    </svg>`,
+    romUrl: `${GBA_JS_RAW_BASE}croket1.gba`
+  },
+  {
+    id: 'croket2',
+    title: 'Croket! 2: Yami no Bank to Banqueen',
+    genre: 'RPG',
+    cover: '',
+    coverSvg: `<svg class="boxart" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g_7" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#0f2b46"/>
+          <stop offset="55%" stop-color="#1d5c8a"/>
+          <stop offset="100%" stop-color="#4ecdc4"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="280" fill="url(#g_7)"/>
+      <polygon points="0,280 120,135 230,280" fill="#00000033"/>
+      <polygon points="170,280 295,115 400,280" fill="#00000044"/>
+      <circle cx="325" cy="68" r="42" fill="#4ecdc4" opacity="0.22"/>
+      <rect x="20" y="18" width="54" height="22" rx="6" fill="#090d0b" stroke="#4ecdc4" stroke-width="1.5"/>
+      <text x="47" y="33" fill="#4ecdc4" font-size="10" font-weight="800" text-anchor="middle" font-family="sans-serif">GBA</text>
+      <text x="200" y="128" fill="#ffffff" font-size="23" font-weight="900" text-anchor="middle" font-family="sans-serif">Croket! 2</text>
+      <text x="200" y="158" fill="#d9fffb" font-size="16" font-weight="800" text-anchor="middle" font-family="sans-serif">RPG</text>
+      <rect x="125" y="192" width="150" height="26" rx="13" fill="#00000066" stroke="#ffffff33"/>
+      <text x="200" y="209" fill="#ffffff" font-size="10" font-weight="800" letter-spacing="2" text-anchor="middle" font-family="sans-serif">RPG</text>
+    </svg>`,
+    romUrl: `${GBA_JS_RAW_BASE}croket2.gba`
+  },
+  {
+    id: 'croket3',
+    title: 'Croket! 3: Granu Oukoku no Nazo',
+    genre: 'RPG',
+    cover: '',
+    coverSvg: `<svg class="boxart" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g_8" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#2b121c"/>
+          <stop offset="55%" stop-color="#7a1c38"/>
+          <stop offset="100%" stop-color="#ff9f1c"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="280" fill="url(#g_8)"/>
+      <polygon points="0,280 120,135 230,280" fill="#00000033"/>
+      <polygon points="170,280 295,115 400,280" fill="#00000044"/>
+      <circle cx="325" cy="68" r="42" fill="#ff9f1c" opacity="0.22"/>
+      <rect x="20" y="18" width="54" height="22" rx="6" fill="#090d0b" stroke="#ff9f1c" stroke-width="1.5"/>
+      <text x="47" y="33" fill="#ff9f1c" font-size="10" font-weight="800" text-anchor="middle" font-family="sans-serif">GBA</text>
+      <text x="200" y="128" fill="#ffffff" font-size="23" font-weight="900" text-anchor="middle" font-family="sans-serif">Croket! 3</text>
+      <text x="200" y="158" fill="#ffe5b4" font-size="16" font-weight="800" text-anchor="middle" font-family="sans-serif">RPG</text>
+      <rect x="125" y="192" width="150" height="26" rx="13" fill="#00000066" stroke="#ffffff33"/>
+      <text x="200" y="209" fill="#ffffff" font-size="10" font-weight="800" letter-spacing="2" text-anchor="middle" font-family="sans-serif">RPG</text>
+    </svg>`,
+    romUrl: `${GBA_JS_RAW_BASE}croket3.gba`
+  },
+  {
+    id: 'croket4',
+    title: 'Croket! 4: Bank no Mori no Mamorigami',
+    genre: 'RPG',
+    cover: '',
+    coverSvg: `<svg class="boxart" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g_9" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#122e21"/>
+          <stop offset="55%" stop-color="#1e6b48"/>
+          <stop offset="100%" stop-color="#b5f36a"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="280" fill="url(#g_9)"/>
+      <polygon points="0,280 120,135 230,280" fill="#00000033"/>
+      <polygon points="170,280 295,115 400,280" fill="#00000044"/>
+      <circle cx="325" cy="68" r="42" fill="#b5f36a" opacity="0.22"/>
+      <rect x="20" y="18" width="54" height="22" rx="6" fill="#090d0b" stroke="#b5f36a" stroke-width="1.5"/>
+      <text x="47" y="33" fill="#b5f36a" font-size="10" font-weight="800" text-anchor="middle" font-family="sans-serif">GBA</text>
+      <text x="200" y="128" fill="#ffffff" font-size="23" font-weight="900" text-anchor="middle" font-family="sans-serif">Croket! 4</text>
+      <text x="200" y="158" fill="#e8ffc2" font-size="16" font-weight="800" text-anchor="middle" font-family="sans-serif">RPG</text>
+      <rect x="125" y="192" width="150" height="26" rx="13" fill="#00000066" stroke="#ffffff33"/>
+      <text x="200" y="209" fill="#ffffff" font-size="10" font-weight="800" letter-spacing="2" text-anchor="middle" font-family="sans-serif">RPG</text>
+    </svg>`,
+    romUrl: `${GBA_JS_RAW_BASE}croket4.gba`
+  },
+  {
+    id: 'digimon_racing',
+    title: 'Digimon Racing',
+    genre: 'Corrida',
+    cover: '',
+    coverSvg: `<svg class="boxart" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g_10" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#2a1b3d"/>
+          <stop offset="55%" stop-color="#5b2c83"/>
+          <stop offset="100%" stop-color="#9b7cff"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="280" fill="url(#g_10)"/>
+      <polygon points="0,280 120,135 230,280" fill="#00000033"/>
+      <polygon points="170,280 295,115 400,280" fill="#00000044"/>
+      <circle cx="325" cy="68" r="42" fill="#9b7cff" opacity="0.22"/>
+      <rect x="20" y="18" width="54" height="22" rx="6" fill="#090d0b" stroke="#9b7cff" stroke-width="1.5"/>
+      <text x="47" y="33" fill="#9b7cff" font-size="10" font-weight="800" text-anchor="middle" font-family="sans-serif">GBA</text>
+      <text x="200" y="128" fill="#ffffff" font-size="23" font-weight="900" text-anchor="middle" font-family="sans-serif">Digimon Racing</text>
+      <text x="200" y="158" fill="#e6deff" font-size="16" font-weight="800" text-anchor="middle" font-family="sans-serif">CORRIDA</text>
+      <rect x="125" y="192" width="150" height="26" rx="13" fill="#00000066" stroke="#ffffff33"/>
+      <text x="200" y="209" fill="#ffffff" font-size="10" font-weight="800" letter-spacing="2" text-anchor="middle" font-family="sans-serif">CORRIDA</text>
+    </svg>`,
+    romUrl: `${GBA_JS_RAW_BASE}digimon_racing.gba`
+  },
+  {
+    id: 'dbz_supersonic',
+    title: 'Dragon Ball Z: Supersonic Warriors',
+    genre: 'Luta',
+    cover: '',
+    coverSvg: `<svg class="boxart" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g_11" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#331d10"/>
+          <stop offset="55%" stop-color="#8a4219"/>
+          <stop offset="100%" stop-color="#ffbe0b"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="280" fill="url(#g_11)"/>
+      <polygon points="0,280 120,135 230,280" fill="#00000033"/>
+      <polygon points="170,280 295,115 400,280" fill="#00000044"/>
+      <circle cx="325" cy="68" r="42" fill="#ffbe0b" opacity="0.22"/>
+      <rect x="20" y="18" width="54" height="22" rx="6" fill="#090d0b" stroke="#ffbe0b" stroke-width="1.5"/>
+      <text x="47" y="33" fill="#ffbe0b" font-size="10" font-weight="800" text-anchor="middle" font-family="sans-serif">GBA</text>
+      <text x="200" y="128" fill="#ffffff" font-size="23" font-weight="900" text-anchor="middle" font-family="sans-serif">Dragon Ball Z</text>
+      <text x="200" y="158" fill="#fff0b3" font-size="16" font-weight="800" text-anchor="middle" font-family="sans-serif">LUTA</text>
+      <rect x="125" y="192" width="150" height="26" rx="13" fill="#00000066" stroke="#ffffff33"/>
+      <text x="200" y="209" fill="#ffffff" font-size="10" font-weight="800" letter-spacing="2" text-anchor="middle" font-family="sans-serif">LUTA</text>
+    </svg>`,
+    romUrl: `${GBA_JS_RAW_BASE}dbz_supersonic.gba`
+  },
+  {
+    id: 'drilldozer',
+    title: 'Drill Dozer',
+    genre: 'Plataforma',
+    cover: '',
+    coverSvg: `<svg class="boxart" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g_12" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#1b1446"/>
+          <stop offset="55%" stop-color="#5a2d82"/>
+          <stop offset="100%" stop-color="#ff6b8b"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="280" fill="url(#g_12)"/>
+      <polygon points="0,280 120,135 230,280" fill="#00000033"/>
+      <polygon points="170,280 295,115 400,280" fill="#00000044"/>
+      <circle cx="325" cy="68" r="42" fill="#ff6b8b" opacity="0.22"/>
+      <rect x="20" y="18" width="54" height="22" rx="6" fill="#090d0b" stroke="#ff6b8b" stroke-width="1.5"/>
+      <text x="47" y="33" fill="#ff6b8b" font-size="10" font-weight="800" text-anchor="middle" font-family="sans-serif">GBA</text>
+      <text x="200" y="128" fill="#ffffff" font-size="23" font-weight="900" text-anchor="middle" font-family="sans-serif">Drill Dozer</text>
+      <text x="200" y="158" fill="#ffd6e0" font-size="16" font-weight="800" text-anchor="middle" font-family="sans-serif">PLATAFORMA</text>
+      <rect x="125" y="192" width="150" height="26" rx="13" fill="#00000066" stroke="#ffffff33"/>
+      <text x="200" y="209" fill="#ffffff" font-size="10" font-weight="800" letter-spacing="2" text-anchor="middle" font-family="sans-serif">PLATAFORMA</text>
+    </svg>`,
+    romUrl: `${GBA_JS_RAW_BASE}drilldozer.gba`
+  },
+  {
+    id: 'earthwormjim',
+    title: 'Earthworm Jim',
+    genre: 'Plataforma',
+    cover: '',
+    coverSvg: `<svg class="boxart" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g_13" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#0f2b46"/>
+          <stop offset="55%" stop-color="#1d5c8a"/>
+          <stop offset="100%" stop-color="#4ecdc4"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="280" fill="url(#g_13)"/>
+      <polygon points="0,280 120,135 230,280" fill="#00000033"/>
+      <polygon points="170,280 295,115 400,280" fill="#00000044"/>
+      <circle cx="325" cy="68" r="42" fill="#4ecdc4" opacity="0.22"/>
+      <rect x="20" y="18" width="54" height="22" rx="6" fill="#090d0b" stroke="#4ecdc4" stroke-width="1.5"/>
+      <text x="47" y="33" fill="#4ecdc4" font-size="10" font-weight="800" text-anchor="middle" font-family="sans-serif">GBA</text>
+      <text x="200" y="128" fill="#ffffff" font-size="23" font-weight="900" text-anchor="middle" font-family="sans-serif">Earthworm Jim</text>
+      <text x="200" y="158" fill="#d9fffb" font-size="16" font-weight="800" text-anchor="middle" font-family="sans-serif">PLATAFORMA</text>
+      <rect x="125" y="192" width="150" height="26" rx="13" fill="#00000066" stroke="#ffffff33"/>
+      <text x="200" y="209" fill="#ffffff" font-size="10" font-weight="800" letter-spacing="2" text-anchor="middle" font-family="sans-serif">PLATAFORMA</text>
+    </svg>`,
+    romUrl: `${GBA_JS_RAW_BASE}earthwormjim.gba`
+  },
+  {
+    id: 'earthwormjim2',
+    title: 'Earthworm Jim 2',
+    genre: 'Plataforma',
+    cover: '',
+    coverSvg: `<svg class="boxart" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g_14" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#2b121c"/>
+          <stop offset="55%" stop-color="#7a1c38"/>
+          <stop offset="100%" stop-color="#ff9f1c"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="280" fill="url(#g_14)"/>
+      <polygon points="0,280 120,135 230,280" fill="#00000033"/>
+      <polygon points="170,280 295,115 400,280" fill="#00000044"/>
+      <circle cx="325" cy="68" r="42" fill="#ff9f1c" opacity="0.22"/>
+      <rect x="20" y="18" width="54" height="22" rx="6" fill="#090d0b" stroke="#ff9f1c" stroke-width="1.5"/>
+      <text x="47" y="33" fill="#ff9f1c" font-size="10" font-weight="800" text-anchor="middle" font-family="sans-serif">GBA</text>
+      <text x="200" y="128" fill="#ffffff" font-size="23" font-weight="900" text-anchor="middle" font-family="sans-serif">Earthworm Jim 2</text>
+      <text x="200" y="158" fill="#ffe5b4" font-size="16" font-weight="800" text-anchor="middle" font-family="sans-serif">PLATAFORMA</text>
+      <rect x="125" y="192" width="150" height="26" rx="13" fill="#00000066" stroke="#ffffff33"/>
+      <text x="200" y="209" fill="#ffffff" font-size="10" font-weight="800" letter-spacing="2" text-anchor="middle" font-family="sans-serif">PLATAFORMA</text>
+    </svg>`,
+    romUrl: `${GBA_JS_RAW_BASE}earthwormjim2.gba`
+  },
+  {
+    id: 'ff1and2',
+    title: 'Final Fantasy I & II: Dawn of Souls',
+    genre: 'RPG',
+    cover: '',
+    coverSvg: `<svg class="boxart" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g_15" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#122e21"/>
+          <stop offset="55%" stop-color="#1e6b48"/>
+          <stop offset="100%" stop-color="#b5f36a"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="280" fill="url(#g_15)"/>
+      <polygon points="0,280 120,135 230,280" fill="#00000033"/>
+      <polygon points="170,280 295,115 400,280" fill="#00000044"/>
+      <circle cx="325" cy="68" r="42" fill="#b5f36a" opacity="0.22"/>
+      <rect x="20" y="18" width="54" height="22" rx="6" fill="#090d0b" stroke="#b5f36a" stroke-width="1.5"/>
+      <text x="47" y="33" fill="#b5f36a" font-size="10" font-weight="800" text-anchor="middle" font-family="sans-serif">GBA</text>
+      <text x="200" y="128" fill="#ffffff" font-size="23" font-weight="900" text-anchor="middle" font-family="sans-serif">Final Fantasy I &amp; II</text>
+      <text x="200" y="158" fill="#e8ffc2" font-size="16" font-weight="800" text-anchor="middle" font-family="sans-serif">RPG</text>
+      <rect x="125" y="192" width="150" height="26" rx="13" fill="#00000066" stroke="#ffffff33"/>
+      <text x="200" y="209" fill="#ffffff" font-size="10" font-weight="800" letter-spacing="2" text-anchor="middle" font-family="sans-serif">RPG</text>
+    </svg>`,
+    romUrl: `${GBA_JS_RAW_BASE}ff1and2.gba`
+  },
+  {
+    id: 'ff4S',
+    title: 'Final Fantasy IV Advance',
+    genre: 'RPG',
+    cover: '',
+    coverSvg: `<svg class="boxart" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g_16" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#2a1b3d"/>
+          <stop offset="55%" stop-color="#5b2c83"/>
+          <stop offset="100%" stop-color="#9b7cff"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="280" fill="url(#g_16)"/>
+      <polygon points="0,280 120,135 230,280" fill="#00000033"/>
+      <polygon points="170,280 295,115 400,280" fill="#00000044"/>
+      <circle cx="325" cy="68" r="42" fill="#9b7cff" opacity="0.22"/>
+      <rect x="20" y="18" width="54" height="22" rx="6" fill="#090d0b" stroke="#9b7cff" stroke-width="1.5"/>
+      <text x="47" y="33" fill="#9b7cff" font-size="10" font-weight="800" text-anchor="middle" font-family="sans-serif">GBA</text>
+      <text x="200" y="128" fill="#ffffff" font-size="23" font-weight="900" text-anchor="middle" font-family="sans-serif">Final Fantasy</text>
+      <text x="200" y="158" fill="#e6deff" font-size="16" font-weight="800" text-anchor="middle" font-family="sans-serif">IV Advance</text>
+      <rect x="125" y="192" width="150" height="26" rx="13" fill="#00000066" stroke="#ffffff33"/>
+      <text x="200" y="209" fill="#ffffff" font-size="10" font-weight="800" letter-spacing="2" text-anchor="middle" font-family="sans-serif">RPG</text>
+    </svg>`,
+    romUrl: `${GBA_JS_RAW_BASE}ff4S.gba`
+  },
+  {
+    id: 'ff6',
+    title: 'Final Fantasy VI Advance',
+    genre: 'RPG',
+    cover: '',
+    coverSvg: `<svg class="boxart" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g_17" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#331d10"/>
+          <stop offset="55%" stop-color="#8a4219"/>
+          <stop offset="100%" stop-color="#ffbe0b"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="280" fill="url(#g_17)"/>
+      <polygon points="0,280 120,135 230,280" fill="#00000033"/>
+      <polygon points="170,280 295,115 400,280" fill="#00000044"/>
+      <circle cx="325" cy="68" r="42" fill="#ffbe0b" opacity="0.22"/>
+      <rect x="20" y="18" width="54" height="22" rx="6" fill="#090d0b" stroke="#ffbe0b" stroke-width="1.5"/>
+      <text x="47" y="33" fill="#ffbe0b" font-size="10" font-weight="800" text-anchor="middle" font-family="sans-serif">GBA</text>
+      <text x="200" y="128" fill="#ffffff" font-size="23" font-weight="900" text-anchor="middle" font-family="sans-serif">Final Fantasy</text>
+      <text x="200" y="158" fill="#fff0b3" font-size="16" font-weight="800" text-anchor="middle" font-family="sans-serif">VI Advance</text>
+      <rect x="125" y="192" width="150" height="26" rx="13" fill="#00000066" stroke="#ffffff33"/>
+      <text x="200" y="209" fill="#ffffff" font-size="10" font-weight="800" letter-spacing="2" text-anchor="middle" font-family="sans-serif">RPG</text>
+    </svg>`,
+    romUrl: `${GBA_JS_RAW_BASE}ff6.gba`
+  },
+  {
+    id: 'final_fantasy_tactics',
+    title: 'Final Fantasy Tactics Advance',
+    genre: 'Estratégia',
+    cover: '',
+    coverSvg: `<svg class="boxart" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g_18" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#1b1446"/>
+          <stop offset="55%" stop-color="#5a2d82"/>
+          <stop offset="100%" stop-color="#ff6b8b"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="280" fill="url(#g_18)"/>
+      <polygon points="0,280 120,135 230,280" fill="#00000033"/>
+      <polygon points="170,280 295,115 400,280" fill="#00000044"/>
+      <circle cx="325" cy="68" r="42" fill="#ff6b8b" opacity="0.22"/>
+      <rect x="20" y="18" width="54" height="22" rx="6" fill="#090d0b" stroke="#ff6b8b" stroke-width="1.5"/>
+      <text x="47" y="33" fill="#ff6b8b" font-size="10" font-weight="800" text-anchor="middle" font-family="sans-serif">GBA</text>
+      <text x="200" y="128" fill="#ffffff" font-size="23" font-weight="900" text-anchor="middle" font-family="sans-serif">Final Fantasy</text>
+      <text x="200" y="158" fill="#ffd6e0" font-size="16" font-weight="800" text-anchor="middle" font-family="sans-serif">Tactics Advance</text>
+      <rect x="125" y="192" width="150" height="26" rx="13" fill="#00000066" stroke="#ffffff33"/>
+      <text x="200" y="209" fill="#ffffff" font-size="10" font-weight="800" letter-spacing="2" text-anchor="middle" font-family="sans-serif">ESTRATÉGIA</text>
+    </svg>`,
+    romUrl: `${GBA_JS_RAW_BASE}final_fantasy_tactics.gba`
+  },
+  {
+    id: 'fzero_gp',
+    title: 'F-Zero: GP Legend',
+    genre: 'Corrida',
+    cover: '',
+    coverSvg: `<svg class="boxart" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g_19" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#0f2b46"/>
+          <stop offset="55%" stop-color="#1d5c8a"/>
+          <stop offset="100%" stop-color="#4ecdc4"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="280" fill="url(#g_19)"/>
+      <polygon points="0,280 120,135 230,280" fill="#00000033"/>
+      <polygon points="170,280 295,115 400,280" fill="#00000044"/>
+      <circle cx="325" cy="68" r="42" fill="#4ecdc4" opacity="0.22"/>
+      <rect x="20" y="18" width="54" height="22" rx="6" fill="#090d0b" stroke="#4ecdc4" stroke-width="1.5"/>
+      <text x="47" y="33" fill="#4ecdc4" font-size="10" font-weight="800" text-anchor="middle" font-family="sans-serif">GBA</text>
+      <text x="200" y="128" fill="#ffffff" font-size="23" font-weight="900" text-anchor="middle" font-family="sans-serif">F-Zero</text>
+      <text x="200" y="158" fill="#d9fffb" font-size="16" font-weight="800" text-anchor="middle" font-family="sans-serif">CORRIDA</text>
+      <rect x="125" y="192" width="150" height="26" rx="13" fill="#00000066" stroke="#ffffff33"/>
+      <text x="200" y="209" fill="#ffffff" font-size="10" font-weight="800" letter-spacing="2" text-anchor="middle" font-family="sans-serif">CORRIDA</text>
+    </svg>`,
+    romUrl: `${GBA_JS_RAW_BASE}fzero_gp.gba`
+  },
+  {
+    id: 'fzero_max',
+    title: 'F-Zero: Maximum Velocity',
+    genre: 'Corrida',
+    cover: '',
+    coverSvg: `<svg class="boxart" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g_20" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#2b121c"/>
+          <stop offset="55%" stop-color="#7a1c38"/>
+          <stop offset="100%" stop-color="#ff9f1c"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="280" fill="url(#g_20)"/>
+      <polygon points="0,280 120,135 230,280" fill="#00000033"/>
+      <polygon points="170,280 295,115 400,280" fill="#00000044"/>
+      <circle cx="325" cy="68" r="42" fill="#ff9f1c" opacity="0.22"/>
+      <rect x="20" y="18" width="54" height="22" rx="6" fill="#090d0b" stroke="#ff9f1c" stroke-width="1.5"/>
+      <text x="47" y="33" fill="#ff9f1c" font-size="10" font-weight="800" text-anchor="middle" font-family="sans-serif">GBA</text>
+      <text x="200" y="128" fill="#ffffff" font-size="23" font-weight="900" text-anchor="middle" font-family="sans-serif">F-Zero</text>
+      <text x="200" y="158" fill="#ffe5b4" font-size="16" font-weight="800" text-anchor="middle" font-family="sans-serif">CORRIDA</text>
+      <rect x="125" y="192" width="150" height="26" rx="13" fill="#00000066" stroke="#ffffff33"/>
+      <text x="200" y="209" fill="#ffffff" font-size="10" font-weight="800" letter-spacing="2" text-anchor="middle" font-family="sans-serif">CORRIDA</text>
+    </svg>`,
+    romUrl: `${GBA_JS_RAW_BASE}fzero_max.gba`
+  },
+  {
+    id: 'gamewatch4',
+    title: 'Game & Watch Gallery 4',
+    genre: 'Arcade',
+    cover: '',
+    coverSvg: `<svg class="boxart" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g_21" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#122e21"/>
+          <stop offset="55%" stop-color="#1e6b48"/>
+          <stop offset="100%" stop-color="#b5f36a"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="280" fill="url(#g_21)"/>
+      <polygon points="0,280 120,135 230,280" fill="#00000033"/>
+      <polygon points="170,280 295,115 400,280" fill="#00000044"/>
+      <circle cx="325" cy="68" r="42" fill="#b5f36a" opacity="0.22"/>
+      <rect x="20" y="18" width="54" height="22" rx="6" fill="#090d0b" stroke="#b5f36a" stroke-width="1.5"/>
+      <text x="47" y="33" fill="#b5f36a" font-size="10" font-weight="800" text-anchor="middle" font-family="sans-serif">GBA</text>
+      <text x="200" y="128" fill="#ffffff" font-size="23" font-weight="900" text-anchor="middle" font-family="sans-serif">Game &amp; Watch Gallery 4</text>
+      <text x="200" y="158" fill="#e8ffc2" font-size="16" font-weight="800" text-anchor="middle" font-family="sans-serif">ARCADE</text>
+      <rect x="125" y="192" width="150" height="26" rx="13" fill="#00000066" stroke="#ffffff33"/>
+      <text x="200" y="209" fill="#ffffff" font-size="10" font-weight="800" letter-spacing="2" text-anchor="middle" font-family="sans-serif">ARCADE</text>
+    </svg>`,
+    romUrl: `${GBA_JS_RAW_BASE}gamewatch4.gba`
+  },
+  {
+    id: 'kirbymirror',
+    title: 'Kirby & The Amazing Mirror',
+    genre: 'Plataforma',
+    cover: '',
+    coverSvg: `<svg class="boxart" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g_22" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#2a1b3d"/>
+          <stop offset="55%" stop-color="#5b2c83"/>
+          <stop offset="100%" stop-color="#9b7cff"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="280" fill="url(#g_22)"/>
+      <polygon points="0,280 120,135 230,280" fill="#00000033"/>
+      <polygon points="170,280 295,115 400,280" fill="#00000044"/>
+      <circle cx="325" cy="68" r="42" fill="#9b7cff" opacity="0.22"/>
+      <rect x="20" y="18" width="54" height="22" rx="6" fill="#090d0b" stroke="#9b7cff" stroke-width="1.5"/>
+      <text x="47" y="33" fill="#9b7cff" font-size="10" font-weight="800" text-anchor="middle" font-family="sans-serif">GBA</text>
+      <text x="200" y="128" fill="#ffffff" font-size="23" font-weight="900" text-anchor="middle" font-family="sans-serif">Kirby &amp;</text>
+      <text x="200" y="158" fill="#e6deff" font-size="16" font-weight="800" text-anchor="middle" font-family="sans-serif">The Amazing Mirror</text>
+      <rect x="125" y="192" width="150" height="26" rx="13" fill="#00000066" stroke="#ffffff33"/>
+      <text x="200" y="209" fill="#ffffff" font-size="10" font-weight="800" letter-spacing="2" text-anchor="middle" font-family="sans-serif">PLATAFORMA</text>
+    </svg>`,
+    romUrl: `${GBA_JS_RAW_BASE}kirbymirror.gba`
+  },
+  {
+    id: 'kirbynightmare',
+    title: 'Kirby: Nightmare in Dream Land',
+    genre: 'Plataforma',
+    cover: '',
+    coverSvg: `<svg class="boxart" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g_23" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#331d10"/>
+          <stop offset="55%" stop-color="#8a4219"/>
+          <stop offset="100%" stop-color="#ffbe0b"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="280" fill="url(#g_23)"/>
+      <polygon points="0,280 120,135 230,280" fill="#00000033"/>
+      <polygon points="170,280 295,115 400,280" fill="#00000044"/>
+      <circle cx="325" cy="68" r="42" fill="#ffbe0b" opacity="0.22"/>
+      <rect x="20" y="18" width="54" height="22" rx="6" fill="#090d0b" stroke="#ffbe0b" stroke-width="1.5"/>
+      <text x="47" y="33" fill="#ffbe0b" font-size="10" font-weight="800" text-anchor="middle" font-family="sans-serif">GBA</text>
+      <text x="200" y="128" fill="#ffffff" font-size="23" font-weight="900" text-anchor="middle" font-family="sans-serif">Kirby</text>
+      <text x="200" y="158" fill="#fff0b3" font-size="16" font-weight="800" text-anchor="middle" font-family="sans-serif">PLATAFORMA</text>
+      <rect x="125" y="192" width="150" height="26" rx="13" fill="#00000066" stroke="#ffffff33"/>
+      <text x="200" y="209" fill="#ffffff" font-size="10" font-weight="800" letter-spacing="2" text-anchor="middle" font-family="sans-serif">PLATAFORMA</text>
+    </svg>`,
+    romUrl: `${GBA_JS_RAW_BASE}kirbynightmare.gba`
+  },
+  {
+    id: 'superstar',
+    title: 'Mario & Luigi: Superstar Saga',
+    genre: 'RPG',
+    cover: '',
+    coverSvg: `<svg class="boxart" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g_24" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#1b1446"/>
+          <stop offset="55%" stop-color="#5a2d82"/>
+          <stop offset="100%" stop-color="#ff6b8b"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="280" fill="url(#g_24)"/>
+      <polygon points="0,280 120,135 230,280" fill="#00000033"/>
+      <polygon points="170,280 295,115 400,280" fill="#00000044"/>
+      <circle cx="325" cy="68" r="42" fill="#ff6b8b" opacity="0.22"/>
+      <rect x="20" y="18" width="54" height="22" rx="6" fill="#090d0b" stroke="#ff6b8b" stroke-width="1.5"/>
+      <text x="47" y="33" fill="#ff6b8b" font-size="10" font-weight="800" text-anchor="middle" font-family="sans-serif">GBA</text>
+      <text x="200" y="128" fill="#ffffff" font-size="23" font-weight="900" text-anchor="middle" font-family="sans-serif">Mario &amp; Luigi</text>
+      <text x="200" y="158" fill="#ffd6e0" font-size="16" font-weight="800" text-anchor="middle" font-family="sans-serif">RPG</text>
+      <rect x="125" y="192" width="150" height="26" rx="13" fill="#00000066" stroke="#ffffff33"/>
+      <text x="200" y="209" fill="#ffffff" font-size="10" font-weight="800" letter-spacing="2" text-anchor="middle" font-family="sans-serif">RPG</text>
+    </svg>`,
+    romUrl: `${GBA_JS_RAW_BASE}superstar.gba`
+  },
+  {
+    id: 'mariokart',
+    title: 'Mario Kart: Super Circuit',
+    genre: 'Corrida',
+    cover: '',
+    coverSvg: `<svg class="boxart" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g_25" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#0f2b46"/>
+          <stop offset="55%" stop-color="#1d5c8a"/>
+          <stop offset="100%" stop-color="#4ecdc4"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="280" fill="url(#g_25)"/>
+      <polygon points="0,280 120,135 230,280" fill="#00000033"/>
+      <polygon points="170,280 295,115 400,280" fill="#00000044"/>
+      <circle cx="325" cy="68" r="42" fill="#4ecdc4" opacity="0.22"/>
+      <rect x="20" y="18" width="54" height="22" rx="6" fill="#090d0b" stroke="#4ecdc4" stroke-width="1.5"/>
+      <text x="47" y="33" fill="#4ecdc4" font-size="10" font-weight="800" text-anchor="middle" font-family="sans-serif">GBA</text>
+      <text x="200" y="128" fill="#ffffff" font-size="23" font-weight="900" text-anchor="middle" font-family="sans-serif">Mario Kart</text>
+      <text x="200" y="158" fill="#d9fffb" font-size="16" font-weight="800" text-anchor="middle" font-family="sans-serif">CORRIDA</text>
+      <rect x="125" y="192" width="150" height="26" rx="13" fill="#00000066" stroke="#ffffff33"/>
+      <text x="200" y="209" fill="#ffffff" font-size="10" font-weight="800" letter-spacing="2" text-anchor="middle" font-family="sans-serif">CORRIDA</text>
+    </svg>`,
+    romUrl: `${GBA_JS_RAW_BASE}mariokart.gba`
+  },
+  {
+    id: 'marioparty',
+    title: 'Mario Party Advance',
+    genre: 'Party',
+    cover: '',
+    coverSvg: `<svg class="boxart" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g_26" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#2b121c"/>
+          <stop offset="55%" stop-color="#7a1c38"/>
+          <stop offset="100%" stop-color="#ff9f1c"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="280" fill="url(#g_26)"/>
+      <polygon points="0,280 120,135 230,280" fill="#00000033"/>
+      <polygon points="170,280 295,115 400,280" fill="#00000044"/>
+      <circle cx="325" cy="68" r="42" fill="#ff9f1c" opacity="0.22"/>
+      <rect x="20" y="18" width="54" height="22" rx="6" fill="#090d0b" stroke="#ff9f1c" stroke-width="1.5"/>
+      <text x="47" y="33" fill="#ff9f1c" font-size="10" font-weight="800" text-anchor="middle" font-family="sans-serif">GBA</text>
+      <text x="200" y="128" fill="#ffffff" font-size="23" font-weight="900" text-anchor="middle" font-family="sans-serif">Mario Party Advance</text>
+      <text x="200" y="158" fill="#ffe5b4" font-size="16" font-weight="800" text-anchor="middle" font-family="sans-serif">PARTY</text>
+      <rect x="125" y="192" width="150" height="26" rx="13" fill="#00000066" stroke="#ffffff33"/>
+      <text x="200" y="209" fill="#ffffff" font-size="10" font-weight="800" letter-spacing="2" text-anchor="middle" font-family="sans-serif">PARTY</text>
+    </svg>`,
+    romUrl: `${GBA_JS_RAW_BASE}marioparty.gba`
+  },
+  {
+    id: 'mortal_kombat',
+    title: 'Mortal Kombat: Tournament Edition',
+    genre: 'Luta',
+    cover: '',
+    coverSvg: `<svg class="boxart" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g_27" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#122e21"/>
+          <stop offset="55%" stop-color="#1e6b48"/>
+          <stop offset="100%" stop-color="#b5f36a"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="280" fill="url(#g_27)"/>
+      <polygon points="0,280 120,135 230,280" fill="#00000033"/>
+      <polygon points="170,280 295,115 400,280" fill="#00000044"/>
+      <circle cx="325" cy="68" r="42" fill="#b5f36a" opacity="0.22"/>
+      <rect x="20" y="18" width="54" height="22" rx="6" fill="#090d0b" stroke="#b5f36a" stroke-width="1.5"/>
+      <text x="47" y="33" fill="#b5f36a" font-size="10" font-weight="800" text-anchor="middle" font-family="sans-serif">GBA</text>
+      <text x="200" y="128" fill="#ffffff" font-size="23" font-weight="900" text-anchor="middle" font-family="sans-serif">Mortal Kombat</text>
+      <text x="200" y="158" fill="#e8ffc2" font-size="16" font-weight="800" text-anchor="middle" font-family="sans-serif">LUTA</text>
+      <rect x="125" y="192" width="150" height="26" rx="13" fill="#00000066" stroke="#ffffff33"/>
+      <text x="200" y="209" fill="#ffffff" font-size="10" font-weight="800" letter-spacing="2" text-anchor="middle" font-family="sans-serif">LUTA</text>
+    </svg>`,
+    romUrl: `${GBA_JS_RAW_BASE}mortal_kombat.gba`
+  },
+  {
+    id: 'megaman_battle1',
+    title: 'Mega Man Battle Network',
+    genre: 'RPG',
+    cover: '',
+    coverSvg: `<svg class="boxart" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g_28" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#2a1b3d"/>
+          <stop offset="55%" stop-color="#5b2c83"/>
+          <stop offset="100%" stop-color="#9b7cff"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="280" fill="url(#g_28)"/>
+      <polygon points="0,280 120,135 230,280" fill="#00000033"/>
+      <polygon points="170,280 295,115 400,280" fill="#00000044"/>
+      <circle cx="325" cy="68" r="42" fill="#9b7cff" opacity="0.22"/>
+      <rect x="20" y="18" width="54" height="22" rx="6" fill="#090d0b" stroke="#9b7cff" stroke-width="1.5"/>
+      <text x="47" y="33" fill="#9b7cff" font-size="10" font-weight="800" text-anchor="middle" font-family="sans-serif">GBA</text>
+      <text x="200" y="128" fill="#ffffff" font-size="23" font-weight="900" text-anchor="middle" font-family="sans-serif">Mega Man</text>
+      <text x="200" y="158" fill="#e6deff" font-size="16" font-weight="800" text-anchor="middle" font-family="sans-serif">Battle Network</text>
+      <rect x="125" y="192" width="150" height="26" rx="13" fill="#00000066" stroke="#ffffff33"/>
+      <text x="200" y="209" fill="#ffffff" font-size="10" font-weight="800" letter-spacing="2" text-anchor="middle" font-family="sans-serif">RPG</text>
+    </svg>`,
+    romUrl: `${GBA_JS_RAW_BASE}megaman_battle1.gba`
+  },
+  {
+    id: 'megaman_battle2',
+    title: 'Mega Man Battle Network 2',
+    genre: 'RPG',
+    cover: '',
+    coverSvg: `<svg class="boxart" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g_29" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#331d10"/>
+          <stop offset="55%" stop-color="#8a4219"/>
+          <stop offset="100%" stop-color="#ffbe0b"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="280" fill="url(#g_29)"/>
+      <polygon points="0,280 120,135 230,280" fill="#00000033"/>
+      <polygon points="170,280 295,115 400,280" fill="#00000044"/>
+      <circle cx="325" cy="68" r="42" fill="#ffbe0b" opacity="0.22"/>
+      <rect x="20" y="18" width="54" height="22" rx="6" fill="#090d0b" stroke="#ffbe0b" stroke-width="1.5"/>
+      <text x="47" y="33" fill="#ffbe0b" font-size="10" font-weight="800" text-anchor="middle" font-family="sans-serif">GBA</text>
+      <text x="200" y="128" fill="#ffffff" font-size="23" font-weight="900" text-anchor="middle" font-family="sans-serif">Mega Man</text>
+      <text x="200" y="158" fill="#fff0b3" font-size="16" font-weight="800" text-anchor="middle" font-family="sans-serif">Battle Network 2</text>
+      <rect x="125" y="192" width="150" height="26" rx="13" fill="#00000066" stroke="#ffffff33"/>
+      <text x="200" y="209" fill="#ffffff" font-size="10" font-weight="800" letter-spacing="2" text-anchor="middle" font-family="sans-serif">RPG</text>
+    </svg>`,
+    romUrl: `${GBA_JS_RAW_BASE}megaman_battle2.gba`
+  },
+  {
+    id: 'megaman_battle3_blue',
+    title: 'Mega Man Battle Network 3 Blue',
+    genre: 'RPG',
+    cover: '',
+    coverSvg: `<svg class="boxart" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g_30" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#1b1446"/>
+          <stop offset="55%" stop-color="#5a2d82"/>
+          <stop offset="100%" stop-color="#ff6b8b"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="280" fill="url(#g_30)"/>
+      <polygon points="0,280 120,135 230,280" fill="#00000033"/>
+      <polygon points="170,280 295,115 400,280" fill="#00000044"/>
+      <circle cx="325" cy="68" r="42" fill="#ff6b8b" opacity="0.22"/>
+      <rect x="20" y="18" width="54" height="22" rx="6" fill="#090d0b" stroke="#ff6b8b" stroke-width="1.5"/>
+      <text x="47" y="33" fill="#ff6b8b" font-size="10" font-weight="800" text-anchor="middle" font-family="sans-serif">GBA</text>
+      <text x="200" y="128" fill="#ffffff" font-size="23" font-weight="900" text-anchor="middle" font-family="sans-serif">Mega Man Battle</text>
+      <text x="200" y="158" fill="#ffd6e0" font-size="16" font-weight="800" text-anchor="middle" font-family="sans-serif">Network 3 Blue</text>
+      <rect x="125" y="192" width="150" height="26" rx="13" fill="#00000066" stroke="#ffffff33"/>
+      <text x="200" y="209" fill="#ffffff" font-size="10" font-weight="800" letter-spacing="2" text-anchor="middle" font-family="sans-serif">RPG</text>
+    </svg>`,
+    romUrl: `${GBA_JS_RAW_BASE}megaman_battle3_blue.gba`
+  },
+  {
+    id: 'megaman_battle4_blue',
+    title: 'Mega Man Battle Network 4: Blue Moon',
+    genre: 'RPG',
+    cover: '',
+    coverSvg: `<svg class="boxart" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g_31" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#0f2b46"/>
+          <stop offset="55%" stop-color="#1d5c8a"/>
+          <stop offset="100%" stop-color="#4ecdc4"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="280" fill="url(#g_31)"/>
+      <polygon points="0,280 120,135 230,280" fill="#00000033"/>
+      <polygon points="170,280 295,115 400,280" fill="#00000044"/>
+      <circle cx="325" cy="68" r="42" fill="#4ecdc4" opacity="0.22"/>
+      <rect x="20" y="18" width="54" height="22" rx="6" fill="#090d0b" stroke="#4ecdc4" stroke-width="1.5"/>
+      <text x="47" y="33" fill="#4ecdc4" font-size="10" font-weight="800" text-anchor="middle" font-family="sans-serif">GBA</text>
+      <text x="200" y="128" fill="#ffffff" font-size="23" font-weight="900" text-anchor="middle" font-family="sans-serif">Mega Man</text>
+      <text x="200" y="158" fill="#d9fffb" font-size="16" font-weight="800" text-anchor="middle" font-family="sans-serif">Battle Network 4</text>
+      <rect x="125" y="192" width="150" height="26" rx="13" fill="#00000066" stroke="#ffffff33"/>
+      <text x="200" y="209" fill="#ffffff" font-size="10" font-weight="800" letter-spacing="2" text-anchor="middle" font-family="sans-serif">RPG</text>
+    </svg>`,
+    romUrl: `${GBA_JS_RAW_BASE}megaman_battle4_blue.gba`
+  },
+  {
+    id: 'megaman_battle4_red',
+    title: 'Mega Man Battle Network 4: Red Sun',
+    genre: 'RPG',
+    cover: '',
+    coverSvg: `<svg class="boxart" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g_32" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#2b121c"/>
+          <stop offset="55%" stop-color="#7a1c38"/>
+          <stop offset="100%" stop-color="#ff9f1c"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="280" fill="url(#g_32)"/>
+      <polygon points="0,280 120,135 230,280" fill="#00000033"/>
+      <polygon points="170,280 295,115 400,280" fill="#00000044"/>
+      <circle cx="325" cy="68" r="42" fill="#ff9f1c" opacity="0.22"/>
+      <rect x="20" y="18" width="54" height="22" rx="6" fill="#090d0b" stroke="#ff9f1c" stroke-width="1.5"/>
+      <text x="47" y="33" fill="#ff9f1c" font-size="10" font-weight="800" text-anchor="middle" font-family="sans-serif">GBA</text>
+      <text x="200" y="128" fill="#ffffff" font-size="23" font-weight="900" text-anchor="middle" font-family="sans-serif">Mega Man</text>
+      <text x="200" y="158" fill="#ffe5b4" font-size="16" font-weight="800" text-anchor="middle" font-family="sans-serif">Battle Network 4</text>
+      <rect x="125" y="192" width="150" height="26" rx="13" fill="#00000066" stroke="#ffffff33"/>
+      <text x="200" y="209" fill="#ffffff" font-size="10" font-weight="800" letter-spacing="2" text-anchor="middle" font-family="sans-serif">RPG</text>
+    </svg>`,
+    romUrl: `${GBA_JS_RAW_BASE}megaman_battle4_red.gba`
+  },
+  {
+    id: 'megaman_battle5',
+    title: 'Mega Man Battle Network 5: Team Protoman',
+    genre: 'RPG',
+    cover: '',
+    coverSvg: `<svg class="boxart" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g_33" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#122e21"/>
+          <stop offset="55%" stop-color="#1e6b48"/>
+          <stop offset="100%" stop-color="#b5f36a"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="280" fill="url(#g_33)"/>
+      <polygon points="0,280 120,135 230,280" fill="#00000033"/>
+      <polygon points="170,280 295,115 400,280" fill="#00000044"/>
+      <circle cx="325" cy="68" r="42" fill="#b5f36a" opacity="0.22"/>
+      <rect x="20" y="18" width="54" height="22" rx="6" fill="#090d0b" stroke="#b5f36a" stroke-width="1.5"/>
+      <text x="47" y="33" fill="#b5f36a" font-size="10" font-weight="800" text-anchor="middle" font-family="sans-serif">GBA</text>
+      <text x="200" y="128" fill="#ffffff" font-size="23" font-weight="900" text-anchor="middle" font-family="sans-serif">Mega Man</text>
+      <text x="200" y="158" fill="#e8ffc2" font-size="16" font-weight="800" text-anchor="middle" font-family="sans-serif">Battle Network 5</text>
+      <rect x="125" y="192" width="150" height="26" rx="13" fill="#00000066" stroke="#ffffff33"/>
+      <text x="200" y="209" fill="#ffffff" font-size="10" font-weight="800" letter-spacing="2" text-anchor="middle" font-family="sans-serif">RPG</text>
+    </svg>`,
+    romUrl: `${GBA_JS_RAW_BASE}megaman_battle5.gba`
+  },
+  {
+    id: 'sonic_advance',
+    title: 'Sonic Advance',
+    genre: 'Plataforma',
+    cover: '',
+    coverSvg: `<svg class="boxart" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g_34" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#2a1b3d"/>
+          <stop offset="55%" stop-color="#5b2c83"/>
+          <stop offset="100%" stop-color="#9b7cff"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="280" fill="url(#g_34)"/>
+      <polygon points="0,280 120,135 230,280" fill="#00000033"/>
+      <polygon points="170,280 295,115 400,280" fill="#00000044"/>
+      <circle cx="325" cy="68" r="42" fill="#9b7cff" opacity="0.22"/>
+      <rect x="20" y="18" width="54" height="22" rx="6" fill="#090d0b" stroke="#9b7cff" stroke-width="1.5"/>
+      <text x="47" y="33" fill="#9b7cff" font-size="10" font-weight="800" text-anchor="middle" font-family="sans-serif">GBA</text>
+      <text x="200" y="128" fill="#ffffff" font-size="23" font-weight="900" text-anchor="middle" font-family="sans-serif">Sonic Advance</text>
+      <text x="200" y="158" fill="#e6deff" font-size="16" font-weight="800" text-anchor="middle" font-family="sans-serif">PLATAFORMA</text>
+      <rect x="125" y="192" width="150" height="26" rx="13" fill="#00000066" stroke="#ffffff33"/>
+      <text x="200" y="209" fill="#ffffff" font-size="10" font-weight="800" letter-spacing="2" text-anchor="middle" font-family="sans-serif">PLATAFORMA</text>
+    </svg>`,
+    romUrl: `${GBA_JS_RAW_BASE}sonic_advance.gba`
+  },
+  {
+    id: 'sonic_advance2',
+    title: 'Sonic Advance 2',
+    genre: 'Plataforma',
+    cover: '',
+    coverSvg: `<svg class="boxart" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g_35" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#331d10"/>
+          <stop offset="55%" stop-color="#8a4219"/>
+          <stop offset="100%" stop-color="#ffbe0b"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="280" fill="url(#g_35)"/>
+      <polygon points="0,280 120,135 230,280" fill="#00000033"/>
+      <polygon points="170,280 295,115 400,280" fill="#00000044"/>
+      <circle cx="325" cy="68" r="42" fill="#ffbe0b" opacity="0.22"/>
+      <rect x="20" y="18" width="54" height="22" rx="6" fill="#090d0b" stroke="#ffbe0b" stroke-width="1.5"/>
+      <text x="47" y="33" fill="#ffbe0b" font-size="10" font-weight="800" text-anchor="middle" font-family="sans-serif">GBA</text>
+      <text x="200" y="128" fill="#ffffff" font-size="23" font-weight="900" text-anchor="middle" font-family="sans-serif">Sonic Advance 2</text>
+      <text x="200" y="158" fill="#fff0b3" font-size="16" font-weight="800" text-anchor="middle" font-family="sans-serif">PLATAFORMA</text>
+      <rect x="125" y="192" width="150" height="26" rx="13" fill="#00000066" stroke="#ffffff33"/>
+      <text x="200" y="209" fill="#ffffff" font-size="10" font-weight="800" letter-spacing="2" text-anchor="middle" font-family="sans-serif">PLATAFORMA</text>
+    </svg>`,
+    romUrl: `${GBA_JS_RAW_BASE}sonic_advance2.gba`
+  },
+  {
+    id: 'sonic_advance3',
+    title: 'Sonic Advance 3',
+    genre: 'Plataforma',
+    cover: '',
+    coverSvg: `<svg class="boxart" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g_36" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#1b1446"/>
+          <stop offset="55%" stop-color="#5a2d82"/>
+          <stop offset="100%" stop-color="#ff6b8b"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="280" fill="url(#g_36)"/>
+      <polygon points="0,280 120,135 230,280" fill="#00000033"/>
+      <polygon points="170,280 295,115 400,280" fill="#00000044"/>
+      <circle cx="325" cy="68" r="42" fill="#ff6b8b" opacity="0.22"/>
+      <rect x="20" y="18" width="54" height="22" rx="6" fill="#090d0b" stroke="#ff6b8b" stroke-width="1.5"/>
+      <text x="47" y="33" fill="#ff6b8b" font-size="10" font-weight="800" text-anchor="middle" font-family="sans-serif">GBA</text>
+      <text x="200" y="128" fill="#ffffff" font-size="23" font-weight="900" text-anchor="middle" font-family="sans-serif">Sonic Advance 3</text>
+      <text x="200" y="158" fill="#ffd6e0" font-size="16" font-weight="800" text-anchor="middle" font-family="sans-serif">PLATAFORMA</text>
+      <rect x="125" y="192" width="150" height="26" rx="13" fill="#00000066" stroke="#ffffff33"/>
+      <text x="200" y="209" fill="#ffffff" font-size="10" font-weight="800" letter-spacing="2" text-anchor="middle" font-family="sans-serif">PLATAFORMA</text>
+    </svg>`,
+    romUrl: `${GBA_JS_RAW_BASE}sonic_advance3.gba`
+  },
+  {
+    id: 'super_street_fighter_2_turbo_revival',
+    title: 'Super Street Fighter II Turbo Revival',
+    genre: 'Luta',
+    cover: '',
+    coverSvg: `<svg class="boxart" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g_37" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#0f2b46"/>
+          <stop offset="55%" stop-color="#1d5c8a"/>
+          <stop offset="100%" stop-color="#4ecdc4"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="280" fill="url(#g_37)"/>
+      <polygon points="0,280 120,135 230,280" fill="#00000033"/>
+      <polygon points="170,280 295,115 400,280" fill="#00000044"/>
+      <circle cx="325" cy="68" r="42" fill="#4ecdc4" opacity="0.22"/>
+      <rect x="20" y="18" width="54" height="22" rx="6" fill="#090d0b" stroke="#4ecdc4" stroke-width="1.5"/>
+      <text x="47" y="33" fill="#4ecdc4" font-size="10" font-weight="800" text-anchor="middle" font-family="sans-serif">GBA</text>
+      <text x="200" y="128" fill="#ffffff" font-size="23" font-weight="900" text-anchor="middle" font-family="sans-serif">Super Street Fighter</text>
+      <text x="200" y="158" fill="#d9fffb" font-size="16" font-weight="800" text-anchor="middle" font-family="sans-serif">II Turbo Revival</text>
+      <rect x="125" y="192" width="150" height="26" rx="13" fill="#00000066" stroke="#ffffff33"/>
+      <text x="200" y="209" fill="#ffffff" font-size="10" font-weight="800" letter-spacing="2" text-anchor="middle" font-family="sans-serif">LUTA</text>
+    </svg>`,
+    romUrl: `${GBA_JS_RAW_BASE}super_street_fighter_2_turbo_revival.gba`
+  },
+  {
+    id: 'sims2',
+    title: 'The Sims 2',
+    genre: 'Simulação',
+    cover: '',
+    coverSvg: `<svg class="boxart" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g_38" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#2b121c"/>
+          <stop offset="55%" stop-color="#7a1c38"/>
+          <stop offset="100%" stop-color="#ff9f1c"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="280" fill="url(#g_38)"/>
+      <polygon points="0,280 120,135 230,280" fill="#00000033"/>
+      <polygon points="170,280 295,115 400,280" fill="#00000044"/>
+      <circle cx="325" cy="68" r="42" fill="#ff9f1c" opacity="0.22"/>
+      <rect x="20" y="18" width="54" height="22" rx="6" fill="#090d0b" stroke="#ff9f1c" stroke-width="1.5"/>
+      <text x="47" y="33" fill="#ff9f1c" font-size="10" font-weight="800" text-anchor="middle" font-family="sans-serif">GBA</text>
+      <text x="200" y="128" fill="#ffffff" font-size="23" font-weight="900" text-anchor="middle" font-family="sans-serif">The Sims 2</text>
+      <text x="200" y="158" fill="#ffe5b4" font-size="16" font-weight="800" text-anchor="middle" font-family="sans-serif">SIMULAÇÃO</text>
+      <rect x="125" y="192" width="150" height="26" rx="13" fill="#00000066" stroke="#ffffff33"/>
+      <text x="200" y="209" fill="#ffffff" font-size="10" font-weight="800" letter-spacing="2" text-anchor="middle" font-family="sans-serif">SIMULAÇÃO</text>
+    </svg>`,
+    romUrl: `${GBA_JS_RAW_BASE}sims2.gba`
+  },
+  {
+    id: 'simpsons',
+    title: 'The Simpsons: Road Rage',
+    genre: 'Corrida',
+    cover: '',
+    coverSvg: `<svg class="boxart" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g_39" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#122e21"/>
+          <stop offset="55%" stop-color="#1e6b48"/>
+          <stop offset="100%" stop-color="#b5f36a"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="280" fill="url(#g_39)"/>
+      <polygon points="0,280 120,135 230,280" fill="#00000033"/>
+      <polygon points="170,280 295,115 400,280" fill="#00000044"/>
+      <circle cx="325" cy="68" r="42" fill="#b5f36a" opacity="0.22"/>
+      <rect x="20" y="18" width="54" height="22" rx="6" fill="#090d0b" stroke="#b5f36a" stroke-width="1.5"/>
+      <text x="47" y="33" fill="#b5f36a" font-size="10" font-weight="800" text-anchor="middle" font-family="sans-serif">GBA</text>
+      <text x="200" y="128" fill="#ffffff" font-size="23" font-weight="900" text-anchor="middle" font-family="sans-serif">The Simpsons</text>
+      <text x="200" y="158" fill="#e8ffc2" font-size="16" font-weight="800" text-anchor="middle" font-family="sans-serif">CORRIDA</text>
+      <rect x="125" y="192" width="150" height="26" rx="13" fill="#00000066" stroke="#ffffff33"/>
+      <text x="200" y="209" fill="#ffffff" font-size="10" font-weight="800" letter-spacing="2" text-anchor="middle" font-family="sans-serif">CORRIDA</text>
+    </svg>`,
+    romUrl: `${GBA_JS_RAW_BASE}simpsons.gba`
+  },
+  {
+    id: 'zelda_past',
+    title: 'The Legend of Zelda: A Link to the Past & Four Swords',
+    genre: 'Aventura',
+    cover: '',
+    coverSvg: `<svg class="boxart" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g_40" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#2a1b3d"/>
+          <stop offset="55%" stop-color="#5b2c83"/>
+          <stop offset="100%" stop-color="#9b7cff"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="280" fill="url(#g_40)"/>
+      <polygon points="0,280 120,135 230,280" fill="#00000033"/>
+      <polygon points="170,280 295,115 400,280" fill="#00000044"/>
+      <circle cx="325" cy="68" r="42" fill="#9b7cff" opacity="0.22"/>
+      <rect x="20" y="18" width="54" height="22" rx="6" fill="#090d0b" stroke="#9b7cff" stroke-width="1.5"/>
+      <text x="47" y="33" fill="#9b7cff" font-size="10" font-weight="800" text-anchor="middle" font-family="sans-serif">GBA</text>
+      <text x="200" y="128" fill="#ffffff" font-size="23" font-weight="900" text-anchor="middle" font-family="sans-serif">The Legend of Zelda</text>
+      <text x="200" y="158" fill="#e6deff" font-size="16" font-weight="800" text-anchor="middle" font-family="sans-serif">AVENTURA</text>
+      <rect x="125" y="192" width="150" height="26" rx="13" fill="#00000066" stroke="#ffffff33"/>
+      <text x="200" y="209" fill="#ffffff" font-size="10" font-weight="800" letter-spacing="2" text-anchor="middle" font-family="sans-serif">AVENTURA</text>
+    </svg>`,
+    romUrl: `${GBA_JS_RAW_BASE}zelda_past.gba`
+  },
+  {
+    id: 'tetris_worlds',
+    title: 'Tetris Worlds',
+    genre: 'Puzzle',
+    cover: '',
+    coverSvg: `<svg class="boxart" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g_41" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#331d10"/>
+          <stop offset="55%" stop-color="#8a4219"/>
+          <stop offset="100%" stop-color="#ffbe0b"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="280" fill="url(#g_41)"/>
+      <polygon points="0,280 120,135 230,280" fill="#00000033"/>
+      <polygon points="170,280 295,115 400,280" fill="#00000044"/>
+      <circle cx="325" cy="68" r="42" fill="#ffbe0b" opacity="0.22"/>
+      <rect x="20" y="18" width="54" height="22" rx="6" fill="#090d0b" stroke="#ffbe0b" stroke-width="1.5"/>
+      <text x="47" y="33" fill="#ffbe0b" font-size="10" font-weight="800" text-anchor="middle" font-family="sans-serif">GBA</text>
+      <text x="200" y="128" fill="#ffffff" font-size="23" font-weight="900" text-anchor="middle" font-family="sans-serif">Tetris Worlds</text>
+      <text x="200" y="158" fill="#fff0b3" font-size="16" font-weight="800" text-anchor="middle" font-family="sans-serif">PUZZLE</text>
+      <rect x="125" y="192" width="150" height="26" rx="13" fill="#00000066" stroke="#ffffff33"/>
+      <text x="200" y="209" fill="#ffffff" font-size="10" font-weight="800" letter-spacing="2" text-anchor="middle" font-family="sans-serif">PUZZLE</text>
+    </svg>`,
+    romUrl: `${GBA_JS_RAW_BASE}tetris_worlds.gba`
   }
 ];
 
@@ -545,9 +1426,9 @@ function render() {
     const info = getRomInfo(g.romUrl);
     const coverClass = ['', 'g2', 'g3', 'g4', 'g5'][games.indexOf(g) % 5];
     const isFav = favorites.includes(g.id);
-    const artHtml = g.coverSvg
-      ? g.coverSvg
-      : (g.cover ? `<img class="boxart" src="${escapeAttr(g.cover)}" alt="${escapeAttr(g.title)}" loading="lazy">` : '');
+    const artHtml = (g.cover && g.cover.trim())
+      ? `<img class="boxart" src="${escapeAttr(g.cover.trim())}" alt="${escapeAttr(g.title)}" loading="lazy" onerror="this.outerHTML=${JSON.stringify(g.coverSvg || '')}">`
+      : (g.coverSvg || '');
 
     return `
       <article class="game-card" data-id="${escapeAttr(g.id)}" onclick="launch('${escapeAttr(g.id)}')">
