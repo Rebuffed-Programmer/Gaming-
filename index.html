@@ -269,14 +269,17 @@ const FORMATS = {
   sfc: { system: 'SNES', core: 'snes9x' }
 };
 
+// Base raw do repositório gba.js.org (pasta binaries/)
+const GBA_JS_RAW_BASE = 'https://raw.githubusercontent.com/ayvacs/gba.js.org/main/binaries/';
+
 // ============================================================================
 // CATÁLOGO DE JOGOS PRONTOS (GB, GBC, GBA, NES E SNES)
-// Para adicionar mais jogos, copie um bloco abaixo e altere os 5 campos:
+// Para adicionar mais jogos, copie um bloco abaixo e altere os campos:
 //   id:     identificador único
-//   title:  nome do jogo
+//   title:  nome que aparece no card
 //   genre:  gênero
 //   emoji:  ícone da capa
-//   romUrl: caminho/link da ROM (.gb, .gbc, .gba, .nes, .smc ou .sfc)
+//   romUrl: link direto do arquivo (.gb, .gbc, .gba, .nes, .smc ou .sfc)
 // ============================================================================
 const games = [
   {
@@ -292,6 +295,13 @@ const games = [
     genre: 'Puzzle',
     emoji: '🧱',
     romUrl: 'https://cdn.jsdelivr.net/gh/akouzoukos/apotris@main/Apotris-v4.0.2GBA.gba'
+  },
+  {
+    id: 'advance-wars-gba-js',
+    title: 'Advance Wars (gba.js.org)',
+    genre: 'Estratégia',
+    emoji: '🪖',
+    romUrl: `${GBA_JS_RAW_BASE}advancewars.gba`
   },
   {
     id: 'ucity-gbc',
@@ -431,7 +441,7 @@ function setRandom() {
   document.querySelectorAll('.banner')[1].onclick = () => launch(b.id);
 }
 
-// Monta a instância limpa do EmulatorJS na tela dedicada
+// Monta a instância limpa do EmulatorJS na tela dedicada (sem site externo ou anúncios de terceiros)
 function mountEmulator({ title, badge, core, gameUrl, onFail }) {
   $('stageTitle').textContent = title || 'Jogo';
   $('stageBadge').textContent = badge || 'ROM';
@@ -451,7 +461,7 @@ function mountEmulator({ title, badge, core, gameUrl, onFail }) {
     if (typeof onFail === 'function') onFail();
     sessionStorage.removeItem(SESSION_KEY);
     document.body.classList.remove('playing');
-    toast('Não foi possível carregar o emulador. Verifique sua conexão.');
+    toast('Não foi possível carregar o emulador ou a ROM.');
   };
   document.body.appendChild(s);
 }
