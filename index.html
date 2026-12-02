@@ -1611,9 +1611,10 @@ if (!bootSessionIfAny()) {
   setRandom();
 }
 </script>
-   <!-- Coloque no final do <body> do Game+ -->
+<!-- Coloque no final do <body> do Game+ -->
 <div id="gameplus-ad-bar" style="max-width: 960px; margin: 18px auto; padding: 10px 14px; border-radius: 10px; background: rgba(20, 22, 26, 0.85); border: 1px solid rgba(255, 255, 255, 0.12); text-align: center; display: none;">
   <div style="font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: #9aa0a6; margin-bottom: 6px;">Publicidade</div>
+  <div id="container-2974f5a472222298db76eb9282021304"></div>
   <div id="gameplus-ad-scripts"></div>
 </div>
 
@@ -1629,18 +1630,13 @@ if (!bootSessionIfAny()) {
 
   box.style.display = 'block';
 
-  const srcs = [
-    'https://bauval.org/14/1d595fa852b7522e1ba00771ea605aad',
-    'https://abscloud.org/1/ec247e427bd39e58b7561f0145f6fd70'
-  ];
+  const sBanner = document.createElement('script');
+  sBanner.async = true;
+  sBanner.fetchPriority = 'high';
+  sBanner.setAttribute('data-cfasync', 'false');
+  sBanner.src = 'https://bauval.org/21/2974f5a472222298db76eb9282021304';
 
-  srcs.forEach((src) => {
-    const s = document.createElement('script');
-    s.setAttribute('data-cfasync', 'false');
-    s.async = true;
-    s.src = src;
-    alvo.appendChild(s);
-  });
+  alvo.appendChild(sBanner);
 })();
 </script>
 </body>
