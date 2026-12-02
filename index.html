@@ -1611,5 +1611,37 @@ if (!bootSessionIfAny()) {
   setRandom();
 }
 </script>
+   <!-- Coloque no final do <body> do Game+ -->
+<div id="gameplus-ad-bar" style="max-width: 960px; margin: 18px auto; padding: 10px 14px; border-radius: 10px; background: rgba(20, 22, 26, 0.85); border: 1px solid rgba(255, 255, 255, 0.12); text-align: center; display: none;">
+  <div style="font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: #9aa0a6; margin-bottom: 6px;">Publicidade</div>
+  <div id="gameplus-ad-scripts"></div>
+</div>
+
+<script>
+(function initGamePlusAds() {
+  const params = new URLSearchParams(window.location.search);
+  const isAndroidApp = params.get('app') === 'android' || /PlusAppAndroid/i.test(navigator.userAgent);
+  if (isAndroidApp) return;
+
+  const box = document.getElementById('gameplus-ad-bar');
+  const alvo = document.getElementById('gameplus-ad-scripts');
+  if (!box || !alvo) return;
+
+  box.style.display = 'block';
+
+  const srcs = [
+    'https://bauval.org/14/1d595fa852b7522e1ba00771ea605aad',
+    'https://abscloud.org/1/ec247e427bd39e58b7561f0145f6fd70'
+  ];
+
+  srcs.forEach((src) => {
+    const s = document.createElement('script');
+    s.setAttribute('data-cfasync', 'false');
+    s.async = true;
+    s.src = src;
+    alvo.appendChild(s);
+  });
+})();
+</script>
 </body>
 </html>
