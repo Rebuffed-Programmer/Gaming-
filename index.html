@@ -15,36 +15,183 @@ button{cursor:pointer;border:0}
 .wrap{max-width:1400px;margin:auto;padding:0 28px}
 
 /* Cabeçalho e catálogo */
-header{height:76px;display:flex;align-items:center;gap:34px;border-bottom:1px solid #ffffff10;position:sticky;top:0;background:#080b0aeb;backdrop-filter:blur(16px);z-index:10;padding:0 max(28px,calc((100vw - 1344px)/2))}
+header{height:76px;display:flex;align-items:center;gap:34px;border-bottom:1px solid #ffffff10;position:sticky;top:0;background:#080b0aeb;backdrop-filter:blur(16px);z-index:20;padding:0 max(28px,calc((100vw - 1344px)/2))}
 .logo{font-size:27px;font-weight:950;letter-spacing:-1.8px;color:white}.logo span{color:var(--green)}
 nav{display:flex;gap:22px}nav a{color:#b8c5bd;text-decoration:none;font-size:14px}nav a:hover{color:white}
 .header-right{margin-left:auto;display:flex;align-items:center;gap:12px}
 .search{background:#131b16;border:1px solid var(--line);border-radius:999px;padding:10px 15px;color:white;width:min(260px,28vw);outline:none}
-.pill{border:1px solid var(--line);background:#121a15;color:white;padding:10px 15px;border-radius:999px;display:inline-flex;align-items:center;gap:6px}
+.pill{border:1px solid var(--line);background:#121a15;color:white;padding:10px 15px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:14px}
 .pill.primary{background:var(--green);color:#06120b;font-weight:800;border-color:var(--green)}
 
-.hero{padding:32px 0 22px}
-.hero-main{min-height:340px;border:1px solid #ffffff16;border-radius:24px;overflow:hidden;position:relative;background:linear-gradient(110deg,#14271e 0%,#15251e 42%,#241b3a 100%);display:flex;align-items:center;padding:48px;isolation:isolate}
-.hero-main:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 76% 45%,#62efaa55,transparent 25%),radial-gradient(circle at 85% 70%,#9b7cff55,transparent 30%);z-index:-1}
-.hero-copy{max-width:560px}
-.eyebrow{color:var(--green);font-size:11px;letter-spacing:2.4px;font-weight:900;text-transform:uppercase}
-.hero h1{font-size:clamp(34px,5vw,62px);line-height:.98;letter-spacing:-2.5px;margin:14px 0}
-.hero p{color:#c0cdc5;line-height:1.6;max-width:480px}
-.hero-actions{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
-.hero-art{position:absolute;right:7%;top:50%;transform:translateY(-50%);width:330px;height:250px;display:grid;place-items:center}
-.orbit{width:230px;height:230px;border:1px solid #b5f36a66;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 70px #56e39b22}
-.pixel{font-size:105px;filter:drop-shadow(0 15px 30px #0009);transform:rotate(-9deg)}
+/* Carrossel Hero no topo */
+.hero{padding:24px 0 18px}
+.hero-carousel{
+  min-height:360px;
+  border:1px solid #ffffff1a;
+  border-radius:24px;
+  overflow:hidden;
+  position:relative;
+  background:linear-gradient(110deg,#14271e 0%,#15251e 42%,#241b3a 100%);
+  display:flex;
+  align-items:flex-end;
+  padding:42px 58px 34px;
+  isolation:isolate;
+  box-shadow:0 18px 44px rgba(0,0,0,.48);
+  transition:background-image .35s ease;
+}
+.hero-cover-layer{
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  background-position:center;
+  background-size:cover;
+  background-repeat:no-repeat;
+  opacity:.42;
+  transform:scale(1.03);
+  transition:opacity .35s ease,transform .45s ease;
+}
+.hero-cover-fallback{
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  display:none;
+  opacity:.35;
+}
+.hero-cover-fallback svg{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.hero-carousel:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(90deg,rgba(8,11,10,.96) 0%,rgba(8,11,10,.82) 52%,rgba(8,11,10,.38) 100%),
+    linear-gradient(180deg,rgba(8,11,10,.22) 0%,rgba(8,11,10,.95) 100%);
+  z-index:-1;
+}
+.hero-copy{max-width:650px;position:relative;z-index:2}
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  color:var(--green);
+  font-size:11px;
+  letter-spacing:2.2px;
+  font-weight:900;
+  text-transform:uppercase;
+  background:#0d1a14d9;
+  border:1px solid #56e39b44;
+  padding:6px 12px;
+  border-radius:999px;
+}
+.hero h1{
+  font-size:clamp(28px,4.2vw,48px);
+  line-height:1.04;
+  letter-spacing:-1.8px;
+  margin:12px 0 10px;
+  color:#fff;
+}
+.hero p{
+  color:#c8d5cd;
+  line-height:1.55;
+  max-width:560px;
+  margin:0;
+  font-size:15px;
+}
+.hero-actions{
+  display:flex;
+  gap:10px;
+  margin-top:20px;
+  flex-wrap:wrap;
+  align-items:center;
+}
 
+.hero-ad-box{
+  margin-top:16px;
+  padding:10px 14px;
+  border-radius:14px;
+  background:rgba(10,14,12,.9);
+  border:1px solid rgba(86,227,155,.28);
+  max-width:560px;
+  display:none;
+}
+.hero-ad-label{
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+  color:var(--lime);
+  margin-bottom:6px;
+}
+
+.hero-arrow{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:4;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  background:#0c130fd9;
+  border:1px solid #ffffff26;
+  color:#fff;
+  font-size:20px;
+  display:grid;
+  place-items:center;
+  transition:.2s;
+}
+.hero-arrow:hover{border-color:var(--green);color:var(--green)}
+.hero-prev{left:14px}
+.hero-next{right:14px}
+
+.hero-dots{
+  position:absolute;
+  right:26px;
+  bottom:24px;
+  z-index:4;
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+.hero-dot{
+  height:10px;
+  border-radius:999px;
+  background:rgba(255,255,255,.35);
+  padding:0;
+  transition:.2s;
+}
+
+/* 4 barras sincronizadas com o carrossel */
 .ad-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0 34px}
-.banner{min-height:104px;border-radius:16px;padding:17px 18px;background:linear-gradient(135deg,#16231b,#1d3427);border:1px solid #ffffff12;position:relative;overflow:hidden;cursor:pointer;transition:.2s}
-.banner:hover{transform:translateY(-2px);border-color:#56e39b55}
+.banner{
+  min-height:106px;
+  border-radius:16px;
+  padding:17px 18px;
+  background:linear-gradient(135deg,#16231b,#1d3427);
+  border:1px solid #ffffff14;
+  position:relative;
+  overflow:hidden;
+  cursor:pointer;
+  transition:.2s;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.banner:hover{transform:translateY(-2px);border-color:#56e39b66}
 .banner:nth-child(2){background:linear-gradient(135deg,#211c35,#30244a)}
 .banner:nth-child(3){background:linear-gradient(135deg,#17262c,#183c40)}
-.banner:nth-child(4){background:linear-gradient(135deg,#2a1d2a,#43283c);padding:0;display:flex;align-items:stretch}
-.banner-ad-link{display:flex;flex-direction:column;justify-content:center;padding:17px 18px;width:100%;height:100%;text-decoration:none;color:inherit}
+.banner:nth-child(4){background:linear-gradient(135deg,#2a1d2a,#43283c)}
+.banner.is-active{
+  border-color:var(--green);
+  box-shadow:0 0 0 1px #56e39b55,0 10px 24px rgba(0,0,0,.35);
+  transform:translateY(-2px);
+}
 .banner small{font-size:10px;letter-spacing:1.5px;color:#b4c5ba;text-transform:uppercase;font-weight:800}
-.banner strong{display:block;font-size:16px;margin-top:8px}
-.banner em{font-style:normal;color:var(--green);font-size:11px;display:block;margin-top:5px}
+.banner strong{display:block;font-size:15px;margin-top:7px;line-height:1.25}
+.banner em{font-style:normal;color:var(--green);font-size:11px;display:block;margin-top:6px;font-weight:700}
 
 .section{padding:12px 0 48px}
 .section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:16px;gap:14px}
@@ -163,8 +310,7 @@ body.playing .game-stage{
 @media(max-width:950px){
   .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .ad-grid{grid-template-columns:repeat(2,1fr)}
-  .hero-art{right:2%;opacity:.6}
-  .hero-copy{position:relative;z-index:1}
+  .hero-carousel{padding:34px 48px 30px}
 }
 @media(max-width:650px){
   header{height:64px;padding:0 16px;gap:16px}
@@ -172,13 +318,14 @@ body.playing .game-stage{
   .wrap{padding:0 16px}
   .search{width:44vw;padding:9px 12px}
   .header-right .pill{display:none}
-  .hero{padding-top:18px}
-  .hero-main{min-height:360px;padding:26px 22px;align-items:flex-start}
-  .hero-copy{max-width:100%}
-  .hero h1{font-size:43px}
-  .hero-art{top:auto;bottom:-30px;right:-30px;transform:none;width:200px;height:170px;opacity:.4}
-  .orbit{width:160px;height:160px}
-  .pixel{font-size:75px}
+  .hero{padding-top:16px}
+  .hero-carousel{min-height:320px;padding:24px 18px 54px;border-radius:20px}
+  .hero h1{font-size:30px;letter-spacing:-1px}
+  .hero p{font-size:13px}
+  .hero-arrow{width:34px;height:34px;font-size:16px;top:auto;bottom:14px;transform:none}
+  .hero-prev{left:14px}
+  .hero-next{left:54px;right:auto}
+  .hero-dots{right:16px;bottom:23px}
   .ad-grid{gap:8px;margin-bottom:24px}
   .banner{min-height:96px;padding:13px}
   .banner strong{font-size:13px}
@@ -203,26 +350,41 @@ body.playing .game-stage{
 
 <main class="wrap">
  <section class="hero" id="inicio">
-  <div class="hero-main">
+  <div class="hero-carousel" id="heroCarousel" aria-label="Carrossel principal do Game+">
+   <div class="hero-cover-layer" id="heroCoverLayer"></div>
+   <div class="hero-cover-fallback" id="heroCoverFallback"></div>
+
+   <button type="button" class="hero-arrow hero-prev" id="heroPrev" aria-label="Slide anterior">‹</button>
+   <button type="button" class="hero-arrow hero-next" id="heroNext" aria-label="Próximo slide">›</button>
+
    <div class="hero-copy">
-    <div class="eyebrow">GB • GBC • GBA • NES • SNES</div>
-    <h1>Clicou,<br>jogou na hora.</h1>
-    <p>Escolha um título pronto do catálogo ou carregue seu próprio arquivo <strong>.gb</strong>, <strong>.gbc</strong>, <strong>.gba</strong>, <strong>.nes</strong> ou <strong>.smc/.sfc</strong> em tela limpa.</p>
+    <div class="eyebrow" id="heroEyebrow">ESCOLHA ALEATÓRIA #1</div>
+    <h1 id="heroTitle">Carregando destaque...</h1>
+    <p id="heroDesc">Escolha um título pronto do catálogo ou carregue seu próprio arquivo <strong>.gb</strong>, <strong>.gbc</strong>, <strong>.gba</strong>, <strong>.nes</strong> ou <strong>.smc/.sfc</strong> em tela limpa.</p>
+
     <div class="hero-actions">
-     <button class="pill primary" onclick="document.querySelector('#catalogo').scrollIntoView()">▶ Explorar catálogo</button>
+     <button class="pill primary" id="heroPrimaryBtn">▶ Jogar agora</button>
+     <button class="pill" id="heroSecondaryBtn" onclick="document.querySelector('#catalogo').scrollIntoView()">Explorar catálogo</button>
      <label class="pill" style="cursor:pointer">＋ Carregar ROM<input id="romInput" type="file" accept=".gb,.gbc,.gba,.nes,.smc,.sfc" hidden></label>
     </div>
+
+    <div class="hero-ad-box" id="heroAdBox">
+     <div class="hero-ad-label">Patrocinado</div>
+     <div id="container-2974f5a472222298db76eb9282021304"></div>
+     <div id="heroAdScripts"></div>
+    </div>
    </div>
-   <div class="hero-art"><div class="orbit"><div class="pixel">🕹️</div></div></div>
+
+   <div class="hero-dots" id="heroDots"></div>
+  </div>
+
+  <div class="ad-grid" id="heroTabsGrid" aria-label="Destaques e ações rápidas">
+   <div class="banner" data-slot="0"><small>Escolha aleatória #1</small><strong id="randomOne">Carregando...</strong><em>▶ Jogar agora</em></div>
+   <div class="banner" data-slot="1"><small>Escolha aleatória #2</small><strong id="randomTwo">Carregando...</strong><em>▶ Outra aventura</em></div>
+   <div class="banner" data-slot="2"><small>Arquivo próprio</small><strong>Abrir GB / GBC / GBA / NES / SNES</strong><em>▶ Selecionar do aparelho</em></div>
+   <div class="banner" data-slot="3"><small>Espaço publicitário</small><strong>Anuncie na Plus+</strong><em>Ver arte / destaque (Advance-Sara-2)</em></div>
   </div>
  </section>
-
- <div class="ad-grid" aria-label="Destaques e ações rápidas">
-  <div class="banner"><small>Escolha aleatória #1</small><strong id="randomOne">Carregando...</strong><em>▶ Jogar agora</em></div>
-  <div class="banner"><small>Escolha aleatória #2</small><strong id="randomTwo">Carregando...</strong><em>▶ Outra aventura</em></div>
-  <div class="banner" onclick="document.getElementById('romInput').click()"><small>Arquivo próprio</small><strong>Abrir GB / GBC / GBA / NES / SNES</strong><em>▶ Selecionar do aparelho</em></div>
-  <div class="banner"><a class="banner-ad-link" href="https://i.postimg.cc/dQhJgg08/Advance-Sara-2.jpg" target="_blank" rel="noopener noreferrer"><small>Espaço publicitário</small><strong>Anuncie na Plus+</strong><em>Ver arte / destaque (Advance-Sara-2)</em></a></div>
- </div>
 
  <section class="section" id="catalogo">
   <div class="section-head">
@@ -267,6 +429,7 @@ const FORMATS = {
 
 // Base raw do repositório gba.js.org (pasta binaries/)
 const GBA_JS_RAW_BASE = 'https://raw.githubusercontent.com/ayvacs/gba.js.org/main/binaries/';
+const ADVANCE_SARA_ART_URL = 'https://i.postimg.cc/dQhJgg08/Advance-Sara-2.jpg';
 
 // ============================================================================
 // CATÁLOGO COMPLETO (42 JOGOS DA LISTA)
@@ -1372,6 +1535,12 @@ let favorites = JSON.parse(localStorage.getItem('gameplus_favs') || '[]');
 let favoritesOnly = false;
 let currentBlobUrl = null;
 
+// Estado do carrossel + 4 barras
+let carouselIndex = 0;
+let carouselTimer = null;
+let carouselSlots = [];
+let adScriptLoaded = false;
+
 const $ = id => document.getElementById(id);
 
 function escapeAttr(val) {
@@ -1467,13 +1636,196 @@ const pick = (arr, exclude) => {
   return a[Math.floor(Math.random() * a.length)];
 };
 
-function setRandom() {
+function applyHeroCover(gameObj, customUrl) {
+  const layer = $('heroCoverLayer');
+  const fallback = $('heroCoverFallback');
+
+  if (customUrl) {
+    layer.style.backgroundImage = `url('${customUrl}')`;
+    layer.style.display = 'block';
+    fallback.style.display = 'none';
+    fallback.innerHTML = '';
+    return;
+  }
+
+  if (gameObj && gameObj.coverUrl) {
+    const img = new Image();
+    img.onload = () => {
+      layer.style.backgroundImage = `url('${gameObj.coverUrl}')`;
+      layer.style.display = 'block';
+      fallback.style.display = 'none';
+    };
+    img.onerror = () => {
+      layer.style.display = 'none';
+      fallback.innerHTML = gameObj.coverSvg || '';
+      fallback.style.display = gameObj.coverSvg ? 'block' : 'none';
+    };
+    img.src = gameObj.coverUrl;
+    return;
+  }
+
+  layer.style.display = 'none';
+  if (gameObj && gameObj.coverSvg) {
+    fallback.innerHTML = gameObj.coverSvg;
+    fallback.style.display = 'block';
+  } else {
+    fallback.innerHTML = '';
+    fallback.style.display = 'none';
+  }
+}
+
+function syncHeroAdSlot(showAd) {
+  const adBox = $('heroAdBox');
+  if (!adBox) return;
+
+  const params = new URLSearchParams(window.location.search);
+  const isAndroidApp = params.get('app') === 'android' || /PlusAppAndroid/i.test(navigator.userAgent);
+
+  if (isAndroidApp || !showAd) {
+    adBox.style.display = 'none';
+    return;
+  }
+
+  adBox.style.display = 'block';
+
+  if (!adScriptLoaded) {
+    adScriptLoaded = true;
+    const scriptsTarget = $('heroAdScripts');
+    if (!scriptsTarget) return;
+
+    const sBanner = document.createElement('script');
+    sBanner.async = true;
+    sBanner.fetchPriority = 'high';
+    sBanner.setAttribute('data-cfasync', 'false');
+    sBanner.src = 'https://bauval.org/21/2974f5a472222298db76eb9282021304';
+    scriptsTarget.appendChild(sBanner);
+  }
+}
+
+function renderCarouselSlot(idx) {
+  if (!carouselSlots.length) return;
+  carouselIndex = (idx + carouselSlots.length) % carouselSlots.length;
+  const slot = carouselSlots[carouselIndex];
+
+  $('heroEyebrow').textContent = slot.eyebrow;
+  $('heroTitle').textContent = slot.title;
+  $('heroDesc').innerHTML = slot.desc;
+
+  applyHeroCover(slot.game || null, slot.coverUrl || '');
+
+  const primaryBtn = $('heroPrimaryBtn');
+  primaryBtn.textContent = slot.ctaText;
+  primaryBtn.onclick = slot.onAction;
+
+  syncHeroAdSlot(Boolean(slot.isAd));
+
+  // Atualiza as 4 barras de baixo como abas ativas + ação
+  document.querySelectorAll('#heroTabsGrid .banner').forEach((banner, i) => {
+    banner.classList.toggle('is-active', i === carouselIndex);
+  });
+
+  // Atualiza dots
+  document.querySelectorAll('#heroDots .hero-dot').forEach((dot, i) => {
+    const active = i === carouselIndex;
+    dot.style.background = active ? '#56e39b' : 'rgba(255,255,255,.35)';
+    dot.style.width = active ? '26px' : '10px';
+  });
+}
+
+function resetCarouselTimer() {
+  clearInterval(carouselTimer);
+  carouselTimer = setInterval(() => renderCarouselSlot(carouselIndex + 1), 7000);
+}
+
+function initTopCarouselAndBars() {
   const a = pick(games);
   const b = pick(games, a.id);
-  $('randomOne').textContent = `${a.title} (${getRomInfo(a.romUrl).system})`;
-  $('randomTwo').textContent = `${b.title} (${getRomInfo(b.romUrl).system})`;
-  document.querySelectorAll('.banner')[0].onclick = () => launch(a.id);
-  document.querySelectorAll('.banner')[1].onclick = () => launch(b.id);
+  const infoA = getRomInfo(a.romUrl);
+  const infoB = getRomInfo(b.romUrl);
+
+  $('randomOne').textContent = `${a.title} (${infoA.system})`;
+  $('randomTwo').textContent = `${b.title} (${infoB.system})`;
+
+  carouselSlots = [
+    {
+      eyebrow: 'ESCOLHA ALEATÓRIA #1',
+      title: `${a.title} (${infoA.system})`,
+      desc: `${a.genre} · Console ${infoA.system} (.${infoA.ext}) — clique para iniciar direto no emulador em tela limpa.`,
+      game: a,
+      ctaText: '▶ Jogar agora',
+      isAd: false,
+      onAction: () => launch(a.id)
+    },
+    {
+      eyebrow: 'ESCOLHA ALEATÓRIA #2',
+      title: `${b.title} (${infoB.system})`,
+      desc: `${b.genre} · Console ${infoB.system} (.${infoB.ext}) — mais uma escolha sorteada do catálogo pronto.`,
+      game: b,
+      ctaText: '▶ Outra aventura',
+      isAd: false,
+      onAction: () => launch(b.id)
+    },
+    {
+      eyebrow: 'ARQUIVO PRÓPRIO',
+      title: 'Abrir GB / GBC / GBA / NES / SNES',
+      desc: 'Carregue seu próprio arquivo <strong>.gb</strong>, <strong>.gbc</strong>, <strong>.gba</strong>, <strong>.nes</strong> ou <strong>.smc/.sfc</strong> direto do aparelho.',
+      game: null,
+      coverUrl: '',
+      ctaText: '▶ Selecionar do aparelho',
+      isAd: false,
+      onAction: () => $('romInput').click()
+    },
+    {
+      eyebrow: 'ESPAÇO PUBLICITÁRIO',
+      title: 'Anuncie na Plus+',
+      desc: 'Ver arte / destaque (Advance-Sara-2) e conferência de espaço patrocinado no ecossistema Plus+ e Game+.',
+      game: null,
+      coverUrl: ADVANCE_SARA_ART_URL,
+      ctaText: 'Ver arte / destaque (Advance-Sara-2)',
+      isAd: true,
+      onAction: () => window.open(ADVANCE_SARA_ART_URL, '_blank', 'noopener,noreferrer')
+    }
+  ];
+
+  // Cria dots
+  const dotsWrap = $('heroDots');
+  dotsWrap.innerHTML = '';
+  carouselSlots.forEach((_, i) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'hero-dot';
+    dot.setAttribute('aria-label', `Slide ${i + 1}`);
+    dot.onclick = () => {
+      renderCarouselSlot(i);
+      resetCarouselTimer();
+    };
+    dotsWrap.appendChild(dot);
+  });
+
+  // Liga as 4 barras: seleciona a barra/slide no carrossel e executa a ação correspondente
+  const banners = document.querySelectorAll('#heroTabsGrid .banner');
+  banners.forEach((banner, idx) => {
+    banner.onclick = () => {
+      renderCarouselSlot(idx);
+      resetCarouselTimer();
+      const slot = carouselSlots[idx];
+      if (slot && typeof slot.onAction === 'function') {
+        slot.onAction();
+      }
+    };
+  });
+
+  $('heroPrev').onclick = () => {
+    renderCarouselSlot(carouselIndex - 1);
+    resetCarouselTimer();
+  };
+  $('heroNext').onclick = () => {
+    renderCarouselSlot(carouselIndex + 1);
+    resetCarouselTimer();
+  };
+
+  renderCarouselSlot(0);
+  resetCarouselTimer();
 }
 
 // Monta a instância limpa do EmulatorJS na tela dedicada (sem site externo ou anúncios de terceiros)
@@ -1608,359 +1960,8 @@ window.addEventListener('keydown', e => {
 if (!bootSessionIfAny()) {
   renderFilters();
   render();
-  setRandom();
+  initTopCarouselAndBars();
 }
-</script>
-<!-- Coloque no final do <body> do Game+ -->
-<div id="gameplus-ad-bar" style="max-width: 960px; margin: 18px auto; padding: 10px 14px; border-radius: 10px; background: rgba(20, 22, 26, 0.85); border: 1px solid rgba(255, 255, 255, 0.12); text-align: center; display: none;">
-  <div style="font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: #9aa0a6; margin-bottom: 6px;">Publicidade</div>
-  <div id="container-2974f5a472222298db76eb9282021304"></div>
-  <div id="gameplus-ad-scripts"></div>
-</div>
-
-<script>
-(function initGamePlusAds() {
-  const params = new URLSearchParams(window.location.search);
-  const isAndroidApp = params.get('app') === 'android' || /PlusAppAndroid/i.test(navigator.userAgent);
-  if (isAndroidApp) return;
-
-  const box = document.getElementById('gameplus-ad-bar');
-  const alvo = document.getElementById('gameplus-ad-scripts');
-  if (!box || !alvo) return;
-
-  box.style.display = 'block';
-
-  const sBanner = document.createElement('script');
-  sBanner.async = true;
-  sBanner.fetchPriority = 'high';
-  sBanner.setAttribute('data-cfasync', 'false');
-  sBanner.src = 'https://bauval.org/21/2974f5a472222298db76eb9282021304';
-
-  alvo.appendChild(sBanner);
-})();
-</script>
-   <!-- =====================================================================
-     CARROSSEL HERO GAME+ (4 SLOTS)
-     ===================================================================== -->
-<style>
-  .gp-hero-carousel {
-    position: relative;
-    width: 100%;
-    min-height: 360px;
-    border-radius: 16px;
-    overflow: hidden;
-    background: #101317 center / cover no-repeat;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
-    margin: 16px 0 24px;
-    display: flex;
-    align-items: flex-end;
-  }
-
-  .gp-hero-overlay {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    padding: 36px 56px 28px;
-    background: linear-gradient(
-      to top,
-      rgba(10, 12, 16, 0.96) 0%,
-      rgba(10, 12, 16, 0.72) 55%,
-      rgba(10, 12, 16, 0.25) 100%
-    );
-    color: #fff;
-  }
-
-  .gp-hero-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: #48c948;
-    background: rgba(72, 201, 72, 0.14);
-    border: 1px solid rgba(72, 201, 72, 0.35);
-    padding: 5px 10px;
-    border-radius: 999px;
-    margin-bottom: 10px;
-  }
-
-  .gp-hero-title {
-    margin: 0 0 8px;
-    font-size: clamp(24px, 3.6vw, 40px);
-    font-weight: 800;
-    line-height: 1.15;
-  }
-
-  .gp-hero-desc {
-    margin: 0 0 18px;
-    max-width: 640px;
-    font-size: 14px;
-    line-height: 1.45;
-    color: rgba(255, 255, 255, 0.84);
-  }
-
-  .gp-hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .gp-hero-btn {
-    appearance: none;
-    border: none;
-    border-radius: 10px;
-    padding: 11px 20px;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    background: #48c948;
-    color: #0b110c;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    transition: transform 0.15s ease, opacity 0.15s ease;
-  }
-
-  .gp-hero-btn:hover {
-    transform: translateY(-1px);
-    opacity: 0.95;
-  }
-
-  .gp-hero-arrow {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 3;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    background: rgba(15, 18, 22, 0.72);
-    color: #fff;
-    font-size: 18px;
-    cursor: pointer;
-    display: grid;
-    place-items: center;
-  }
-
-  .gp-hero-prev { left: 14px; }
-  .gp-hero-next { right: 14px; }
-
-  .gp-hero-dots {
-    position: absolute;
-    right: 24px;
-    bottom: 24px;
-    z-index: 3;
-    display: flex;
-    align-items: center;
-    gap: 7px;
-  }
-
-  .gp-hero-dot {
-    height: 10px;
-    border: none;
-    cursor: pointer;
-    padding: 0;
-    transition: all 0.2s ease;
-  }
-
-  .gp-hero-ad-box {
-    margin-top: 14px;
-    padding: 10px 14px;
-    border-radius: 10px;
-    background: rgba(18, 21, 26, 0.9);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    max-width: 540px;
-    display: none;
-  }
-
-  @media (max-width: 640px) {
-    .gp-hero-overlay {
-      padding: 28px 18px 52px;
-    }
-    .gp-hero-dots {
-      left: 18px;
-      right: auto;
-      bottom: 16px;
-    }
-  }
-</style>
-
-<section class="gp-hero-carousel" id="gpHeroCarousel" aria-label="Destaques do Game+">
-  <button type="button" class="gp-hero-arrow gp-hero-prev" id="gpHeroPrev" aria-label="Slide anterior">‹</button>
-  <button type="button" class="gp-hero-arrow gp-hero-next" id="gpHeroNext" aria-label="Próximo slide">›</button>
-
-  <div class="gp-hero-overlay">
-    <div class="gp-hero-tag" id="gpHeroTag">ESCOLHA ALEATÓRIA #1</div>
-    <h2 class="gp-hero-title" id="gpHeroTitle">Mega Man Battle Network 2 (GBA)</h2>
-    <p class="gp-hero-desc" id="gpHeroDesc">Entre na rede e encare batalhas táticas em tempo real no Game Boy Advance.</p>
-
-    <div class="gp-hero-actions">
-      <button type="button" class="gp-hero-btn" id="gpHeroCta">▶ Jogar agora</button>
-    </div>
-
-    <div class="gp-hero-ad-box" id="gpHeroAdBox">
-      <div style="font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #9aa0a6; margin-bottom: 6px;">Publicidade</div>
-      <div id="container-2974f5a472222298db76eb9282021304"></div>
-      <div id="gpHeroAdScripts"></div>
-    </div>
-  </div>
-
-  <div class="gp-hero-dots" id="gpHeroDots"></div>
-</section>
-
-<script>
-(function initGamePlusCarousel() {
-  let gpIndex = 0;
-  let gpTimer = null;
-  let gpAdScriptLoaded = false;
-
-  const params = new URLSearchParams(window.location.search);
-  const isAndroidApp = params.get('app') === 'android' || /PlusAppAndroid/i.test(navigator.userAgent);
-
-  // Troque as imagens e os callbacks abaixo pelas funções reais do seu Game+
-  const gpSlots = [
-    {
-      tag: 'ESCOLHA ALEATÓRIA #1',
-      title: 'Mega Man Battle Network 2 (GBA)',
-      desc: 'Ação, estratégia e chips de batalha em uma das aventuras mais marcantes do GBA.',
-      image: '', // Opcional: URL da capa/banner
-      cta: '▶ Jogar agora',
-      isAdSlot: false,
-      onClick: () => {
-        if (typeof window.iniciarJogoPorNome === 'function') {
-          window.iniciarJogoPorNome('Mega Man Battle Network 2');
-        }
-      }
-    },
-    {
-      tag: 'ESCOLHA ALEATÓRIA #2',
-      title: 'Digimon Racing (GBA)',
-      desc: 'Corridas arcade com poderes especiais e pistas cheias de atalhos no portátil.',
-      image: '', // Opcional: URL da capa/banner
-      cta: '▶ Outra aventura',
-      isAdSlot: false,
-      onClick: () => {
-        if (typeof window.iniciarJogoPorNome === 'function') {
-          window.iniciarJogoPorNome('Digimon Racing');
-        }
-      }
-    },
-    {
-      tag: 'ARQUIVO PRÓPRIO',
-      title: 'Abrir GB / GBC / GBA / NES / SNES',
-      desc: 'Carregue seus próprios arquivos de ROM salvos no aparelho direto no navegador.',
-      image: '', // Opcional: URL de fundo
-      cta: '▶ Selecionar do aparelho',
-      isAdSlot: false,
-      onClick: () => {
-        const inputRom = document.querySelector('input[type="file"]');
-        if (inputRom) {
-          inputRom.click();
-        } else if (typeof window.abrirSeletorRom === 'function') {
-          window.abrirSeletorRom();
-        }
-      }
-    },
-    {
-      tag: 'ESPAÇO PUBLICITÁRIO',
-      title: 'Anuncie na Plus+',
-      desc: 'Destaque sua marca ou arte exclusiva no ecossistema Plus+ e Game+.',
-      image: '', // Opcional: URL da arte Advance-Sara-2
-      cta: 'Ver arte / destaque (Advance-Sara-2)',
-      isAdSlot: true,
-      onClick: () => {
-        if (typeof window.abrirDestaqueAdvanceSara2 === 'function') {
-          window.abrirDestaqueAdvanceSara2();
-        }
-      }
-    }
-  ];
-
-  function toggleAdSlot(show) {
-    const adBox = document.getElementById('gpHeroAdBox');
-    if (!adBox) return;
-
-    if (isAndroidApp || !show) {
-      adBox.style.display = 'none';
-      return;
-    }
-
-    adBox.style.display = 'block';
-    if (!gpAdScriptLoaded) {
-      gpAdScriptLoaded = true;
-      const target = document.getElementById('gpHeroAdScripts');
-      if (!target) return;
-
-      const s = document.createElement('script');
-      s.async = true;
-      s.fetchPriority = 'high';
-      s.setAttribute('data-cfasync', 'false');
-      s.src = 'https://bauval.org/21/2974f5a472222298db76eb9282021304';
-      target.appendChild(s);
-    }
-  }
-
-  const dotsWrap = document.getElementById('gpHeroDots');
-  dotsWrap.innerHTML = '';
-  gpSlots.forEach((_, idx) => {
-    const dot = document.createElement('button');
-    dot.type = 'button';
-    dot.className = 'gp-hero-dot';
-    dot.setAttribute('aria-label', `Ir para slide ${idx + 1}`);
-    dot.onclick = () => {
-      renderSlot(idx);
-      resetTimer();
-    };
-    dotsWrap.appendChild(dot);
-  });
-
-  function renderSlot(idx) {
-    gpIndex = (idx + gpSlots.length) % gpSlots.length;
-    const slot = gpSlots[gpIndex];
-    const heroEl = document.getElementById('gpHeroCarousel');
-
-    heroEl.style.backgroundImage = slot.image ? `url('${slot.image}')` : 'none';
-    document.getElementById('gpHeroTag').textContent = slot.tag;
-    document.getElementById('gpHeroTitle').textContent = slot.title;
-    document.getElementById('gpHeroDesc').textContent = slot.desc;
-
-    const ctaBtn = document.getElementById('gpHeroCta');
-    ctaBtn.textContent = slot.cta;
-    ctaBtn.onclick = slot.onClick;
-
-    toggleAdSlot(Boolean(slot.isAdSlot));
-
-    dotsWrap.querySelectorAll('.gp-hero-dot').forEach((dot, i) => {
-      const active = i === gpIndex;
-      dot.style.background = active ? '#48c948' : 'rgba(255, 255, 255, 0.35)';
-      dot.style.width = active ? '26px' : '10px';
-      dot.style.borderRadius = active ? '6px' : '50%';
-    });
-  }
-
-  document.getElementById('gpHeroPrev').onclick = () => {
-    renderSlot(gpIndex - 1);
-    resetTimer();
-  };
-
-  document.getElementById('gpHeroNext').onclick = () => {
-    renderSlot(gpIndex + 1);
-    resetTimer();
-  };
-
-  function resetTimer() {
-    clearInterval(gpTimer);
-    gpTimer = setInterval(() => renderSlot(gpIndex + 1), 7000);
-  }
-
-  renderSlot(0);
-  resetTimer();
-})();
 </script>
 </body>
 </html>
