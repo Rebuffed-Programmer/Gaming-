@@ -1639,5 +1639,328 @@ if (!bootSessionIfAny()) {
   alvo.appendChild(sBanner);
 })();
 </script>
+   <!-- =====================================================================
+     CARROSSEL HERO GAME+ (4 SLOTS)
+     ===================================================================== -->
+<style>
+  .gp-hero-carousel {
+    position: relative;
+    width: 100%;
+    min-height: 360px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #101317 center / cover no-repeat;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    margin: 16px 0 24px;
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .gp-hero-overlay {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 36px 56px 28px;
+    background: linear-gradient(
+      to top,
+      rgba(10, 12, 16, 0.96) 0%,
+      rgba(10, 12, 16, 0.72) 55%,
+      rgba(10, 12, 16, 0.25) 100%
+    );
+    color: #fff;
+  }
+
+  .gp-hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #48c948;
+    background: rgba(72, 201, 72, 0.14);
+    border: 1px solid rgba(72, 201, 72, 0.35);
+    padding: 5px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+
+  .gp-hero-title {
+    margin: 0 0 8px;
+    font-size: clamp(24px, 3.6vw, 40px);
+    font-weight: 800;
+    line-height: 1.15;
+  }
+
+  .gp-hero-desc {
+    margin: 0 0 18px;
+    max-width: 640px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.84);
+  }
+
+  .gp-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .gp-hero-btn {
+    appearance: none;
+    border: none;
+    border-radius: 10px;
+    padding: 11px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    background: #48c948;
+    color: #0b110c;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+
+  .gp-hero-btn:hover {
+    transform: translateY(-1px);
+    opacity: 0.95;
+  }
+
+  .gp-hero-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(15, 18, 22, 0.72);
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+
+  .gp-hero-prev { left: 14px; }
+  .gp-hero-next { right: 14px; }
+
+  .gp-hero-dots {
+    position: absolute;
+    right: 24px;
+    bottom: 24px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .gp-hero-dot {
+    height: 10px;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.2s ease;
+  }
+
+  .gp-hero-ad-box {
+    margin-top: 14px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgba(18, 21, 26, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    max-width: 540px;
+    display: none;
+  }
+
+  @media (max-width: 640px) {
+    .gp-hero-overlay {
+      padding: 28px 18px 52px;
+    }
+    .gp-hero-dots {
+      left: 18px;
+      right: auto;
+      bottom: 16px;
+    }
+  }
+</style>
+
+<section class="gp-hero-carousel" id="gpHeroCarousel" aria-label="Destaques do Game+">
+  <button type="button" class="gp-hero-arrow gp-hero-prev" id="gpHeroPrev" aria-label="Slide anterior">‹</button>
+  <button type="button" class="gp-hero-arrow gp-hero-next" id="gpHeroNext" aria-label="Próximo slide">›</button>
+
+  <div class="gp-hero-overlay">
+    <div class="gp-hero-tag" id="gpHeroTag">ESCOLHA ALEATÓRIA #1</div>
+    <h2 class="gp-hero-title" id="gpHeroTitle">Mega Man Battle Network 2 (GBA)</h2>
+    <p class="gp-hero-desc" id="gpHeroDesc">Entre na rede e encare batalhas táticas em tempo real no Game Boy Advance.</p>
+
+    <div class="gp-hero-actions">
+      <button type="button" class="gp-hero-btn" id="gpHeroCta">▶ Jogar agora</button>
+    </div>
+
+    <div class="gp-hero-ad-box" id="gpHeroAdBox">
+      <div style="font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #9aa0a6; margin-bottom: 6px;">Publicidade</div>
+      <div id="container-2974f5a472222298db76eb9282021304"></div>
+      <div id="gpHeroAdScripts"></div>
+    </div>
+  </div>
+
+  <div class="gp-hero-dots" id="gpHeroDots"></div>
+</section>
+
+<script>
+(function initGamePlusCarousel() {
+  let gpIndex = 0;
+  let gpTimer = null;
+  let gpAdScriptLoaded = false;
+
+  const params = new URLSearchParams(window.location.search);
+  const isAndroidApp = params.get('app') === 'android' || /PlusAppAndroid/i.test(navigator.userAgent);
+
+  // Troque as imagens e os callbacks abaixo pelas funções reais do seu Game+
+  const gpSlots = [
+    {
+      tag: 'ESCOLHA ALEATÓRIA #1',
+      title: 'Mega Man Battle Network 2 (GBA)',
+      desc: 'Ação, estratégia e chips de batalha em uma das aventuras mais marcantes do GBA.',
+      image: '', // Opcional: URL da capa/banner
+      cta: '▶ Jogar agora',
+      isAdSlot: false,
+      onClick: () => {
+        if (typeof window.iniciarJogoPorNome === 'function') {
+          window.iniciarJogoPorNome('Mega Man Battle Network 2');
+        }
+      }
+    },
+    {
+      tag: 'ESCOLHA ALEATÓRIA #2',
+      title: 'Digimon Racing (GBA)',
+      desc: 'Corridas arcade com poderes especiais e pistas cheias de atalhos no portátil.',
+      image: '', // Opcional: URL da capa/banner
+      cta: '▶ Outra aventura',
+      isAdSlot: false,
+      onClick: () => {
+        if (typeof window.iniciarJogoPorNome === 'function') {
+          window.iniciarJogoPorNome('Digimon Racing');
+        }
+      }
+    },
+    {
+      tag: 'ARQUIVO PRÓPRIO',
+      title: 'Abrir GB / GBC / GBA / NES / SNES',
+      desc: 'Carregue seus próprios arquivos de ROM salvos no aparelho direto no navegador.',
+      image: '', // Opcional: URL de fundo
+      cta: '▶ Selecionar do aparelho',
+      isAdSlot: false,
+      onClick: () => {
+        const inputRom = document.querySelector('input[type="file"]');
+        if (inputRom) {
+          inputRom.click();
+        } else if (typeof window.abrirSeletorRom === 'function') {
+          window.abrirSeletorRom();
+        }
+      }
+    },
+    {
+      tag: 'ESPAÇO PUBLICITÁRIO',
+      title: 'Anuncie na Plus+',
+      desc: 'Destaque sua marca ou arte exclusiva no ecossistema Plus+ e Game+.',
+      image: '', // Opcional: URL da arte Advance-Sara-2
+      cta: 'Ver arte / destaque (Advance-Sara-2)',
+      isAdSlot: true,
+      onClick: () => {
+        if (typeof window.abrirDestaqueAdvanceSara2 === 'function') {
+          window.abrirDestaqueAdvanceSara2();
+        }
+      }
+    }
+  ];
+
+  function toggleAdSlot(show) {
+    const adBox = document.getElementById('gpHeroAdBox');
+    if (!adBox) return;
+
+    if (isAndroidApp || !show) {
+      adBox.style.display = 'none';
+      return;
+    }
+
+    adBox.style.display = 'block';
+    if (!gpAdScriptLoaded) {
+      gpAdScriptLoaded = true;
+      const target = document.getElementById('gpHeroAdScripts');
+      if (!target) return;
+
+      const s = document.createElement('script');
+      s.async = true;
+      s.fetchPriority = 'high';
+      s.setAttribute('data-cfasync', 'false');
+      s.src = 'https://bauval.org/21/2974f5a472222298db76eb9282021304';
+      target.appendChild(s);
+    }
+  }
+
+  const dotsWrap = document.getElementById('gpHeroDots');
+  dotsWrap.innerHTML = '';
+  gpSlots.forEach((_, idx) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'gp-hero-dot';
+    dot.setAttribute('aria-label', `Ir para slide ${idx + 1}`);
+    dot.onclick = () => {
+      renderSlot(idx);
+      resetTimer();
+    };
+    dotsWrap.appendChild(dot);
+  });
+
+  function renderSlot(idx) {
+    gpIndex = (idx + gpSlots.length) % gpSlots.length;
+    const slot = gpSlots[gpIndex];
+    const heroEl = document.getElementById('gpHeroCarousel');
+
+    heroEl.style.backgroundImage = slot.image ? `url('${slot.image}')` : 'none';
+    document.getElementById('gpHeroTag').textContent = slot.tag;
+    document.getElementById('gpHeroTitle').textContent = slot.title;
+    document.getElementById('gpHeroDesc').textContent = slot.desc;
+
+    const ctaBtn = document.getElementById('gpHeroCta');
+    ctaBtn.textContent = slot.cta;
+    ctaBtn.onclick = slot.onClick;
+
+    toggleAdSlot(Boolean(slot.isAdSlot));
+
+    dotsWrap.querySelectorAll('.gp-hero-dot').forEach((dot, i) => {
+      const active = i === gpIndex;
+      dot.style.background = active ? '#48c948' : 'rgba(255, 255, 255, 0.35)';
+      dot.style.width = active ? '26px' : '10px';
+      dot.style.borderRadius = active ? '6px' : '50%';
+    });
+  }
+
+  document.getElementById('gpHeroPrev').onclick = () => {
+    renderSlot(gpIndex - 1);
+    resetTimer();
+  };
+
+  document.getElementById('gpHeroNext').onclick = () => {
+    renderSlot(gpIndex + 1);
+    resetTimer();
+  };
+
+  function resetTimer() {
+    clearInterval(gpTimer);
+    gpTimer = setInterval(() => renderSlot(gpIndex + 1), 7000);
+  }
+
+  renderSlot(0);
+  resetTimer();
+})();
+</script>
 </body>
 </html>
